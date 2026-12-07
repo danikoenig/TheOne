@@ -1,5 +1,6 @@
 // Lokaler Test: Prozessor + Editor erzeugen, Audio rendern, Oberflaeche als PNG speichern.
 #include "../Source/PluginProcessor.h"
+#include "../Source/PluginEditor.h"
 #include <cstdio>
 #include <vector>
 #include <cmath>
@@ -281,7 +282,7 @@ int main (int argc, char** argv)
         PropertiesFile pf (o); pf.setValue ("showAtStartup", ! (argc > 2 && String (argv[2]) == "noscreen")); pf.saveIfNeeded();
     }
     std::unique_ptr<AudioProcessorEditor> ed (p.createEditor());
-    ed->setSize (1760, 680);
+    ed->setSize (1760, 1760 * TheOneEditor::kTotalH / TheOneEditor::kW);
     MessageManager::getInstance()->runDispatchLoopUntil (300);
     auto img = ed->createComponentSnapshot (ed->getLocalBounds(), true, 1.0f);
     File f (outPng);
@@ -291,13 +292,28 @@ int main (int argc, char** argv)
     png.writeImageToStream (img, fo);
     printf ("snapshot %dx%d -> %s\n", img.getWidth(), img.getHeight(), outPng.toRawUTF8());
 
-    ed->setSize (2200, 850);
+    ed->setSize (TheOneEditor::kW, TheOneEditor::kTotalH);
     MessageManager::getInstance()->runDispatchLoopUntil (200);
     auto img2 = ed->createComponentSnapshot (ed->getLocalBounds(), true, 1.0f);
     File f2 (outPng.replace (".png", "_full.png"));
     f2.deleteFile();
     FileOutputStream fo2 (f2);
     png.writeImageToStream (img2, fo2);
+    // Sektions-Zoom: je Gruppe ein Bild
+    if (auto* te = dynamic_cast<TheOneEditor*> (ed.get()))
+    {
+        te->setSize (1440, 1440 * TheOneEditor::kTotalH / TheOneEditor::kW);   // MacBook-Breite
+        for (int gz = 0; gz < TheOneEditor::numZoomGroups(); ++gz)
+        {
+            te->setZoom (gz, false);
+            MessageManager::getInstance()->runDispatchLoopUntil (60);
+            auto zi = te->createComponentSnapshot (te->getLocalBounds(), true, 1.0f);
+            File fz ("/tmp/theone_zoom_" + String (gz) + ".png"); fz.deleteFile();
+            FileOutputStream fzo (fz); png.writeImageToStream (zi, fzo);
+        }
+        te->setZoom (0, false);
+        printf ("zoom: %d groups ok\n", TheOneEditor::numZoomGroups());
+    }
     ed.reset();
     return 0;
 }

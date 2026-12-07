@@ -1,5 +1,11 @@
 Free polyphonic synth plug-in for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
 
+### New in v2.6.0
+- **Section zoom** for small screens (MacBook): a bar at the top with ALL, LFO, OSC, VOICE · CHORD, DISPLAY, FX, MIXER · FILTER, ENVELOPES, OUT · SEQ. One click zooms the view so the section fills the window, fully playable
+- Double-click a free spot in a section to zoom there; Esc, ALL or a click on the darkened area goes back
+- The keyboard stays visible while zoomed
+- Manuals updated
+
 ### New in v2.5.0
 - Orange window frame removed again: The One keeps its own look without a frame
 - Includes everything from 2.1: 43 factory presets in nine categories and the DUB DELAY effect

@@ -929,6 +929,9 @@ public:
         { lastCut[0] = (float) svfCut->slider.getValue(); lastCut[1] = (float) ladCut->slider.getValue(); }
     }
 
+    std::function<void (Point<float>)> onZoomRequest;
+    void mouseDoubleClick (const MouseEvent& e) override { if (onZoomRequest) onZoomRequest (e.position); }
+
     //------------------------------------------------------------------ Zeichnen
     void paint (Graphics& g) override
     {
@@ -1043,24 +1046,177 @@ private:
 };
 
 //==============================================================================
+// Sektions-Zoom: Gruppen in Design-Koordinaten (Bereiche der Oberflaeche)
+namespace
+{
+    struct ZGroup { const char* name; float x, y, w, h; };
+    const ZGroup kGroups[] = {
+        { "ALL",           0,    0,   2200, 850 },
+        { "LFO",           40,   2,   782,  184 },
+        { "OSC",           40,   178, 782,  304 },
+        { "VOICE · CHORD", 40,   474, 782,  270 },
+        { "DISPLAY",       818,  2,   434,  350 },
+        { "FX",            818,  342, 434,  402 },
+        { "MIXER · FILTER",1250, 2,   910,  270 },
+        { "ENVELOPES",     1250, 264, 910,  218 },
+        { "OUT · SEQ",     1250, 474, 910,  270 },
+    };
+}
+int TheOneEditor::numZoomGroups() { return (int) std::size (kGroups); }
+String TheOneEditor::zoomGroupName (int g) { return kGroups[jlimit (0, numZoomGroups() - 1, g)].name; }
+
+class TheOneEditor::ZoomBar : public Component
+{
+public:
+    explicit ZoomBar (TheOneEditor& e) : ed (e) {}
+    void paint (Graphics& g) override
+    {
+        const float s = (float) getHeight() / (float) kBarH;
+        g.fillAll (Colour (0xff121317));
+        g.setColour (Colour (0xff2b2e35));
+        g.drawHorizontalLine (getHeight() - 1, 0.0f, (float) getWidth());
+        g.setColour (Col::textDim);
+        g.setFont (F (10.0f * s).withExtraKerningFactor (0.12f));
+        g.drawText ("ZOOM", Rectangle<float> (48.0f * s, 0.0f, 60.0f * s, (float) getHeight()), Justification::centredLeft, false);
+        for (int i = 0; i < numZoomGroups(); ++i)
+        {
+            auto r = cell (i);
+            const bool on = ed.getZoom() == i, over = hover == i;
+            g.setColour (on ? Acc::fx.withAlpha (0.9f) : Colour (over ? 0xff2b2e35 : 0xff1d1f24));
+            g.fillRoundedRectangle (r, 4.0f * s);
+            g.setColour (on ? Acc::fx : Colour (0xff2b2e35));
+            g.drawRoundedRectangle (r, 4.0f * s, 1.0f);
+            g.setColour (on ? Colour (0xff0d0e11) : Col::text);
+            g.setFont (F (9.5f * s).withExtraKerningFactor (0.08f));
+            g.drawText (zoomGroupName (i), r, Justification::centred, false);
+        }
+        g.setColour (Col::textDim);
+        g.setFont (F (8.5f * s, false));
+        g.drawText ("double-click a section to zoom  ·  Esc = all", Rectangle<float> ((float) getWidth() - 360.0f * s, 0.0f, 312.0f * s, (float) getHeight()), Justification::centredRight, false);
+    }
+    void mouseMove (const MouseEvent& e) override { const int h = hit (e.position); if (h != hover) { hover = h; repaint(); } }
+    void mouseExit (const MouseEvent&) override { hover = -1; repaint(); }
+    void mouseDown (const MouseEvent& e) override { const int h = hit (e.position); if (h >= 0) ed.setZoom (h == ed.getZoom() && h != 0 ? 0 : h); }
+private:
+    TheOneEditor& ed;
+    int hover = -1;
+    Rectangle<float> cell (int i) const
+    {
+        const float s = (float) getHeight() / (float) kBarH;
+        const float w = i == 0 ? 60.0f : 118.0f, x0 = 104.0f;
+        float x = x0; for (int k = 0; k < i; ++k) x += (k == 0 ? 60.0f : 118.0f) + 6.0f;
+        return Rectangle<float> (x * s, 5.0f * s, w * s, 20.0f * s);
+    }
+    int hit (Point<float> p) const { for (int i = 0; i < numZoomGroups(); ++i) if (cell (i).contains (p)) return i; return -1; }
+};
+
+Rectangle<float> TheOneEditor::groupRect (int g) const
+{
+    const auto& z = kGroups[jlimit (0, numZoomGroups() - 1, g)];
+    return { z.x, z.y, z.w, z.h };
+}
+
 TheOneEditor::TheOneEditor (TheOneProcessor& p) : AudioProcessorEditor (&p), proc (p)
 {
     content = std::make_unique<Content> (p);
-    addAndMakeVisible (*content);
+    zoomBar = std::make_unique<ZoomBar> (*this);
+    addAndMakeVisible (*zoomBar);
+    addAndMakeVisible (holder);
+    holder.addAndMakeVisible (*content);
+    holder.addAndMakeVisible (dim);
+    dim.onClickOutside = [this] { setZoom (0); };
     content->setBounds (0, 0, kW, kH);
+    content->onZoomRequest = [this] (Point<float> pt)
+    {
+        for (int i = 1; i < numZoomGroups(); ++i)
+            if (groupRect (i).contains (pt)) { setZoom (i == zoomGroup ? 0 : i); return; }
+    };
+    zoomKeys = std::make_unique<KeyboardView> (p.keyboardState);
+    zoomKeys->setAvailableRange (36, 96);
+    zoomKeys->setScrollButtonsVisible (false);
+    zoomKeys->setVelocity (0.8f, true);
+    zoomKeys->setWantsKeyboardFocus (false);
+    zoomKeys->generated = [this] (int n) { const uint64_t m = n < 64 ? proc.genLo.load() : proc.genHi.load(); return ((m >> (n & 63)) & 1) != 0; };
+    addChildComponent (*zoomKeys);
+    viewCur = viewFrom = viewTo = groupRect (0);
+    anim.f = [this]
+    {
+        stepZoomForTest (1.0f / 60.0f);
+        if (zoomT >= 1.0f) anim.stopTimer();
+    };
+    setWantsKeyboardFocus (true);
     setResizable (true, true);
-    setResizeLimits (880, 340, 3400, 1314);
-    getConstrainer()->setFixedAspectRatio ((double) kW / (double) kH);
-    setSize (1760, 680);
+    setResizeLimits (880, 352, 3400, 1360);
+    getConstrainer()->setFixedAspectRatio ((double) kW / (double) kTotalH);
+    setSize (1760, 1760 * kTotalH / kW);
 }
 
-TheOneEditor::~TheOneEditor() {}
+TheOneEditor::~TheOneEditor() { anim.stopTimer(); }
 
-void TheOneEditor::tickForTest() { content->tick(); }
+void TheOneEditor::tickForTest() { content->tick(); if (zoomKeys->isVisible()) zoomKeys->repaint(); }
+
+void TheOneEditor::setZoom (int group, bool animate)
+{
+    group = jlimit (0, numZoomGroups() - 1, group);
+    zoomGroup = group;
+    viewFrom = viewCur;
+    viewTo = groupRect (group);
+    zoomT = animate ? 0.0f : 1.0f;
+    zoomBar->repaint();
+    applyView();
+    if (animate) anim.startTimerHz (60); else anim.stopTimer();
+}
+
+void TheOneEditor::stepZoomForTest (float seconds)
+{
+    zoomT = jmin (1.0f, zoomT + seconds / 0.28f);
+    applyView();
+}
+
+void TheOneEditor::applyView()
+{
+    const float s = (float) getWidth() / (float) kW;
+    const int barPx = roundToInt (kBarH * s);
+    const bool zoomed = zoomGroup != 0;
+    const int keysPx = zoomed ? roundToInt ((kKeysH - 14) * s) : 0;
+    auto area = getLocalBounds().withTrimmedTop (barPx);
+    zoomKeys->setVisible (zoomed);
+    if (zoomed)
+    {
+        auto kb = area.removeFromBottom (keysPx);
+        zoomKeys->setBounds (kb.reduced (roundToInt (40 * s), roundToInt (6 * s)));
+        zoomKeys->setKeyWidth ((float) zoomKeys->getWidth() / 36.0f);
+    }
+    holder.setBounds (area);
+    // weiche Ueberblendung zwischen Ausschnitten
+    const float t = zoomT, e = t * t * (3.0f - 2.0f * t);
+    auto lerp = [e] (float a, float b) { return a + (b - a) * e; };
+    viewCur = { lerp (viewFrom.getX(), viewTo.getX()), lerp (viewFrom.getY(), viewTo.getY()),
+                lerp (viewFrom.getWidth(), viewTo.getWidth()), lerp (viewFrom.getHeight(), viewTo.getHeight()) };
+    if (! zoomed && zoomT >= 1.0f) viewCur = groupRect (0);
+    const float aw = (float) area.getWidth(), ah = (float) area.getHeight();
+    const float sc = jmin (aw / viewCur.getWidth(), ah / viewCur.getHeight());
+    const float ox = (aw - viewCur.getWidth() * sc) * 0.5f, oy = (ah - viewCur.getHeight() * sc) * 0.5f;
+    const auto tr = AffineTransform::translation (-viewCur.getX(), -viewCur.getY()).scaled (sc).translated (ox, oy);
+    content->setTransform (tr);
+    // Umgebung abdunkeln, Klick daneben = zurueck zu ALL
+    dim.setBounds (holder.getLocalBounds());
+    auto k = groupRect (zoomGroup).transformedBy (tr);
+    dim.keep = k.expanded (2.0f);
+    dim.amount = zoomed ? e : (zoomT >= 1.0f ? 0.0f : 1.0f - e);
+    dim.repaint();
+}
 
 void TheOneEditor::resized()
 {
     const float s = (float) getWidth() / (float) kW;
-    content->setTransform (AffineTransform::scale (s));
+    zoomBar->setBounds (0, 0, getWidth(), roundToInt (kBarH * s));
     content->setBounds (0, 0, kW, kH);
+    applyView();
+}
+
+bool TheOneEditor::keyPressed (const KeyPress& k)
+{
+    if (k == KeyPress::escapeKey && zoomGroup != 0) { setZoom (0); return true; }
+    return false;
 }

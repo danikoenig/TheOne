@@ -24,6 +24,11 @@ CONTENT = {
  ],
  "first": "First patch: OSC 1 + OSC 2 saw, OSC 2 up 7 cents, Ladder 24 dB with cutoff at 40 %, EG amount 50 %, short decay, FX 1 = chorus.",
  "sections": [
+  ("#5aa9ff", "ZOOM (small screens)", [
+    ("ZOOM BAR", "The bar at the top shows ALL and eight sections: LFO, OSC, VOICE / CHORD, DISPLAY, FX, MIXER / FILTER, ENVELOPES, OUT / SEQ. Click one and the view zooms in so that section fills the window."),
+    ("WORK IN THE ZOOM", "All controls work as usual, only bigger. The keyboard stays visible at the bottom, the sound keeps running."),
+    ("DOUBLE-CLICK", "Double-click a free spot inside a section to zoom to it. Double-click again, click the darkened area, press Esc or click ALL to go back."),
+  ]),
   ("#ff7a2f", "OSCILLATORS (1 to 3)", [
     ("OCTAVE", "32', 16', 8' (default), 4' or 2'."),
     ("FREQUENCY", "Tuning in semitones, -7 to +7."),
@@ -140,6 +145,11 @@ CONTENT = {
  ],
  "first": "Erster Patch: OSC 1 + OSC 2 Saw, OSC 2 um 7 Cent hoch, Ladder 24 dB mit Cutoff 40 %, EG Amount 50 %, kurzer Decay, FX 1 = Chorus.",
  "sections": [
+  ("#5aa9ff", "ZOOM (kleine Bildschirme)", [
+    ("ZOOM-LEISTE", "Die Leiste oben zeigt ALL und acht Sektionen: LFO, OSC, VOICE / CHORD, DISPLAY, FX, MIXER / FILTER, ENVELOPES, OUT / SEQ. Ein Klick zoomt die Ansicht, bis diese Sektion das Fenster füllt."),
+    ("IM ZOOM ARBEITEN", "Alle Regler funktionieren wie gewohnt, nur grösser. Die Tastatur bleibt unten sichtbar, der Sound läuft weiter."),
+    ("DOPPELKLICK", "Doppelklick auf eine freie Stelle einer Sektion zoomt dorthin. Nochmals Doppelklick, Klick auf den abgedunkelten Bereich, Esc oder ALL führt zurück."),
+  ]),
   ("#ff7a2f", "OSZILLATOREN (1 bis 3)", [
     ("OCTAVE", "32', 16', 8' (Grundstellung), 4' oder 2'."),
     ("FREQUENCY", "Stimmung in Halbtönen, -7 bis +7."),

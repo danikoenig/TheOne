@@ -203,7 +203,7 @@ int main (int argc, char** argv)
 
     // ---------------- Editor
     std::unique_ptr<TheOneEditor> ed (dynamic_cast<TheOneEditor*> (p.createEditor()));
-    ed->setSize (TheOneEditor::kW, TheOneEditor::kH);
+    ed->setSize (TheOneEditor::kW, TheOneEditor::kTotalH);
 
     AudioBuffer<float> buf (2, blk);
     AudioBuffer<float> all (2, (int) (TOTAL_BEATS * BEAT * SR) + blk);
