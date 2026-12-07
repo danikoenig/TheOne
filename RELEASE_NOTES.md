@@ -1,5 +1,9 @@
 Free polyphonic synth plug-in for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
 
+### New in v2.6.1
+- Zoom bar: section names show the dot correctly (VOICE · CHORD, MIXER · FILTER, OUT · SEQ)
+- Zoomed sections show their titles completely
+
 ### New in v2.6.0
 - **Section zoom** for small screens (MacBook): a bar at the top with ALL, LFO, OSC, VOICE · CHORD, DISPLAY, FX, MIXER · FILTER, ENVELOPES, OUT · SEQ. One click zooms the view so the section fills the window, fully playable
 - Double-click a free spot in a section to zoom there; Esc, ALL or a click on the darkened area goes back

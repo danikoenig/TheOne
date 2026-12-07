@@ -79,7 +79,7 @@ int main (int argc, char** argv)
     chord (8.1, { 41, 48, 52, 57 }, 7.6, 0.75f);
     // 16-28: OSC, Dub-House-Stab, Wave Angle / Beat bewegen
     prog (16, 32);
-    S (16, "out_vol", 0.85f);
+    S (16, "out_vol", 0.8f);
     Z (16, 2);
     const int roots[4] = { 57, 53, 55, 52 };
     for (int bar = 4; bar < 23; ++bar)
@@ -102,19 +102,19 @@ int main (int argc, char** argv)
     // 60-72: FX, Dub Delay
     Z (60, 5);
     R (61, 66, "fx1_mix", 0.4f, 0.55f);
-    R (64, 70, "fx1_p2", 0.5f, 0.68f);
+    R (64, 70, "fx1_p2", 0.5f, 0.6f);
     S (68, "fx2_type", 11); S (68, "fx2_mix", 0.3f);
     R (70, 71.8, "fx1_mix", 0.55f, 0.0f);
     // 72-92: OUT / SEQ, Acid Line
     prog (72, 36);
-    S (72, "out_vol", 0.9f);
+    S (72, "out_vol", 0.82f);
     Z (72, 8);
     N (72.1, 45, 19.5, 0.8f);
     R (72, 84, "lad_cut", 0.3f, 0.55f);
     S (80, "seq_p4", 7); S (81, "seq_o10", 1); S (82, "seq_sl8", 1); S (83, "seq_ac3", 1);
-    R (84, 92, "out_clip", 0.0f, 0.35f);
+    R (84, 91.5, "out_clip", 0.0f, 0.22f);
     // 92-100: zurueck zu ALL, Pad zum Schluss
-    S (92, "out_clip", 0.0f);
+    S (92.2, "out_clip", 0.0f);
     prog (92, 1);
     S (92.05, "out_vol", 0.68f);
     Z (92, 0);

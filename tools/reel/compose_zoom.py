@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 FPS, W, H = 30, 1080, 1920
 TOTAL, GUI_UNTIL = 55.0, 50.0
 BEAT = 0.5
-FR = "out/frames/%04d.jpg"
+FR = "out2/frames/%04d.jpg"
 FONT = "/usr/share/fonts/opentype/inter/"
 def font(w, s): return ImageFont.truetype(FONT + {"black": "Inter-Black.otf", "bold": "Inter-Bold.otf", "med": "Inter-Medium.otf", "semi": "Inter-SemiBold.otf"}[w], s)
 OR, BL, TXT, DIM, BG = (255, 138, 61), (90, 169, 255), (236, 238, 242), (150, 156, 168), (13, 14, 17)
@@ -14,7 +14,7 @@ FW = 1040                                  # Breite des Plugin-Bilds im Video
 SC = FW / 2200.0
 FY = 660                                   # obere Kante des Plugin-Bilds
 
-zooms = [(float(b) * BEAT, int(g)) for b, g in (l.split() for l in open("out/zooms.txt") if l.strip())]
+zooms = [(float(b) * BEAT, int(g)) for b, g in (l.split() for l in open("out2/zooms.txt") if l.strip())]
 
 def cell(i):   # Zoom-Knopf in Design-Einheiten (wie ZoomBar::cell)
     x = 104.0

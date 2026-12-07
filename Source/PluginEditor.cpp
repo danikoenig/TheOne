@@ -1063,7 +1063,7 @@ namespace
     };
 }
 int TheOneEditor::numZoomGroups() { return (int) std::size (kGroups); }
-String TheOneEditor::zoomGroupName (int g) { return kGroups[jlimit (0, numZoomGroups() - 1, g)].name; }
+String TheOneEditor::zoomGroupName (int g) { return String::fromUTF8 (kGroups[jlimit (0, numZoomGroups() - 1, g)].name); }
 
 class TheOneEditor::ZoomBar : public Component
 {
@@ -1092,7 +1092,7 @@ public:
         }
         g.setColour (Col::textDim);
         g.setFont (F (8.5f * s, false));
-        g.drawText ("double-click a section to zoom  ·  Esc = all", Rectangle<float> ((float) getWidth() - 360.0f * s, 0.0f, 312.0f * s, (float) getHeight()), Justification::centredRight, false);
+        g.drawText (String::fromUTF8 ("double-click a section to zoom  \xc2\xb7  Esc = all"), Rectangle<float> ((float) getWidth() - 360.0f * s, 0.0f, 312.0f * s, (float) getHeight()), Justification::centredRight, false);
     }
     void mouseMove (const MouseEvent& e) override { const int h = hit (e.position); if (h != hover) { hover = h; repaint(); } }
     void mouseExit (const MouseEvent&) override { hover = -1; repaint(); }
@@ -1113,7 +1113,9 @@ private:
 Rectangle<float> TheOneEditor::groupRect (int g) const
 {
     const auto& z = kGroups[jlimit (0, numZoomGroups() - 1, g)];
-    return { z.x, z.y, z.w, z.h };
+    Rectangle<float> r { z.x, z.y, z.w, z.h };
+    if (g > 0) r = r.withTrimmedTop (-14.0f).expanded (8.0f, 4.0f);   // Platz fuer die Sektionstitel
+    return r;
 }
 
 TheOneEditor::TheOneEditor (TheOneProcessor& p) : AudioProcessorEditor (&p), proc (p)
