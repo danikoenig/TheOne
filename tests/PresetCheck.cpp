@@ -1,5 +1,6 @@
 // Pegel- und Plausibilitaetspruefung aller Werks-Presets (lokal): rendert je Preset eine Probe und misst RMS/Peak.
 #include "../Source/PluginProcessor.h"
+#include "../Source/FactoryPresets.h"
 #include <cstdio>
 #include <cmath>
 using namespace juce;
@@ -15,6 +16,13 @@ int main (int argc, char** argv)
     ScopedJuceInitialiser_GUI init;
     const double sr = 48000.0; const int blk = 512;
     const File wavDir = argc > 1 ? File (String (argv[1])) : File();
+    {   // alle Parameter-IDs der Werks-Presets pruefen
+        TheOneProcessor chk; int bad = 0;
+        for (auto& pr : TO::factoryPrograms())
+            for (auto& kv : pr.v)
+                if (chk.apvts.getParameter (kv.first) == nullptr) { std::printf ("UNKNOWN ID %s in %s\n", kv.first, pr.name); ++bad; }
+        std::printf ("id check: %d unknown\n", bad);
+    }
     for (int prg = 0;; ++prg)
     {
         TheOneProcessor p; PH ph; p.setPlayHead (&ph);

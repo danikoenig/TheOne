@@ -1,5 +1,16 @@
 Free polyphonic synth plug-in for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
 
+### New in v3.0.0 – sound update
+- **ANALOG** (Voice Allocation): each voice gets its own small offsets in tuning, filter and level plus a slow pitch drift, like a real analog polysynth. 0 = clean digital
+- **DRIVE** (Mixer): warm saturation before the filters; quiet signals stay unchanged, loud ones get denser
+- **Ladder filter**: saturation in all four stages and bass compensation at high resonance, so resonant sounds no longer thin out
+- **SVF**: gently saturated resonance
+- **HQ 2X** (Output): voices run at double sample rate for fewer digital artefacts on high notes, FM, sync and drive (on by default, about twice the CPU)
+- **40 new factory presets**: now 83 in nine categories (pads, basses, leads, keys, brass, plucks, chords, sequences, FX), incl. house organ, dub techno chords, Detroit strings and more
+- Factory preset levels matched to the new engine
+- Includes the 2.6.1 fixes for the zoom bar
+- Manuals updated
+
 ### New in v2.6.1
 - Zoom bar: section names show the dot correctly (VOICE · CHORD, MIXER · FILTER, OUT · SEQ)
 - Zoomed sections show their titles completely

@@ -613,6 +613,7 @@ public:
         T ("v_unison", "UNISON", 352, 54, 76);
         T ("v_glideon", "GLIDE ON", 352, 78, 80);
         T ("v_multi", "MULTI TRIG", 444, 30, 96);
+        K ("c_analog", "ANALOG", 466, 50, 44);   // Drift und Streuung je Stimme
 
         // Akkord: Typ-Raster wie bei Akkord-Generatoren, Inversion, Voicing, Bassnote (blau)
         M ("CHORD", 250, 614, 560, 120, Acc::fx);
@@ -704,7 +705,7 @@ public:
     void buildRight()
     {
         // Mixer
-        M ("MIXER", 1260, 14, 300, 146, Acc::osc);
+        M ("MIXER", 1260, 14, 300, 151, Acc::osc);
         const char* nm[6] = { "OSC 1", "OSC 2", "OSC 3", "RING", "NOISE", "SUB" };
         for (int i = 0; i < 6; ++i)
         {
@@ -716,7 +717,9 @@ public:
         S ("sub_oct", 8, 121, 70, 20, false);
         Ctext ("SUB WAVE", 92, 110, 8.5f);
         S ("sub_wave", 92, 121, 100, 20, false);
-        Ctext ("S = SVF   L = LADDER", 206, 126, 8.0f);
+        Ctext ("S = SVF", 196, 112, 7.5f);
+        Ctext ("L = LADDER", 196, 124, 7.5f);
+        K ("mix_drive", "DRIVE", 254, 107, 28);   // Saettigung vor den Filtern
         // Zusatz-Modulation
         M ("EXTRA MODULATION", 1260, 170, 300, 94, Acc::lfo);
         Ctext ("LFO 4 DESTINATION", 10, 18);
@@ -812,7 +815,8 @@ public:
         auto* pan = new TextButton ("PANIC");
         owned.add (pan); addAndMakeVisible (pan);
         pan->setColour (TextButton::textColourOffId, Col::textDim);
-        pan->setBounds (ox + 50, oy + 222, 60, 18);
+        pan->setBounds (ox + 12, oy + 222, 60, 18);
+        T ("out_hq", "HQ 2X", 84, 223, 66, 16);   // Stimmen mit doppelter Abtastrate
         pan->onClick = [this] { proc.panic(); };
 
         // Step-Sequencer (Metropolis-Prinzip), 16 Stufen

@@ -12,7 +12,7 @@ CONTENT = {
  "by": "by Dani Koenig",
  "intro": ("The One is a 16-voice polyphonic synth, inspired by the Moog One. One big panel, every control on the surface, no menus. "
            "Three oscillators, ring mod, noise and a sub feed two filters (SVF and Ladder), three envelopes and four LFOs shape the sound, "
-           "three effect slots finish it. 43 factory presets in nine categories get you started."),
+           "three effect slots finish it. 83 factory presets in nine categories get you started."),
  "note": "Chord Memory and the 16-step sequencer are built in, so one key can play a whole chord or a running bassline.",
  "blocks": [],
  "quick_title": "Quick start",
@@ -44,6 +44,7 @@ CONTENT = {
     ("OSC 1 / 2 / 3, RING, NOISE, SUB", "Six channels with a level each. Next to each level you choose where it goes: to the SVF, the Ladder or both."),
     ("RING SOURCES", "Ring modulator listens to OSC 1 x 2 or OSC 2 x 3."),
     ("SUB", "Sub oscillator, 1 or 2 octaves below, sine or square."),
+    ("DRIVE", "Saturation of the mixer before the filters. Quiet signals stay as they are, loud ones get warmer and denser. 0 = clean, default 0.2."),
     ("NOISE COLOR", "Pair of noise colours (red + white, red + purple, white + purple) with a mix knob."),
     ("NOISE ATTACK / RELEASE / SUSTAIN", "Own small envelope for the noise, for chiffs and breath."),
   ]),
@@ -83,6 +84,7 @@ CONTENT = {
     ("BASS", "Adds a bass note one or two octaves below the key. Click: OFF, -1 OCT, -2 OCT."),
     ("LEARN / SILENT", "LEARN: play your chord and hear it, LEARN off. SILENT: the same without sound. The type switches to LEARNED."),
     ("MULTI TRIGGER", "Restarts the envelopes on every new key, also when you play legato."),
+    ("ANALOG", "Analog character: each voice gets its own small offsets in tuning, filter and level, plus a slow pitch drift. 0 = clean digital, default 0.3."),
     ("BEND, MOD WHEEL", "Pitch bend range 0 to 24 semitones, mod wheel vibrato 0 to 12."),
   ]),
   ("#ff4d5e", "EFFECTS (3 slots)", [
@@ -103,6 +105,7 @@ CONTENT = {
     ("CLIP", "Knack clipper before the volume: up to +24 dB into a soft-to-hard curve, 4x oversampled. 0 % leaves the sound untouched. Great to push basses."),
     ("VOLUME", "Output level after the clipper. A limiter keeps peaks at -1 dBFS."),
     ("PANIC", "Stops all notes and switches HOLD off."),
+    ("HQ 2X", "Runs the voices at double sample rate: fewer digital artefacts on high notes, FM, sync and drive. About twice the CPU. On by default."),
   ]),
   ("#4fb8ee", "PRESETS (top of the display)", [
     ("< / >", "Steps through all presets: Init and the factory presets, then your own."),
@@ -133,7 +136,7 @@ CONTENT = {
  "by": "von Dani Koenig",
  "intro": ("The One ist ein polyphoner Synth mit 16 Stimmen, inspiriert vom Moog One. Ein grosses Panel, alle Regler auf der Oberfläche, keine Menüs. "
            "Drei Oszillatoren, Ringmodulator, Noise und Sub speisen zwei Filter (SVF und Ladder), drei Hüllkurven und vier LFOs formen den Klang, "
-           "drei Effekt-Slots machen den Rest. 43 Werks-Presets in neun Kategorien helfen beim Einstieg."),
+           "drei Effekt-Slots machen den Rest. 83 Werks-Presets in neun Kategorien helfen beim Einstieg."),
  "note": "Chord Memory und der 16-Step-Sequencer sind eingebaut: Eine Taste spielt einen ganzen Akkord oder eine laufende Bassline.",
  "blocks": [],
  "quick_title": "Schnellstart",
@@ -165,6 +168,7 @@ CONTENT = {
     ("OSC 1 / 2 / 3, RING, NOISE, SUB", "Sechs Kanäle mit je einem Pegel. Neben jedem Pegel wählst du das Ziel: SVF, Ladder oder beide."),
     ("RING SOURCES", "Der Ringmodulator hört auf OSC 1 x 2 oder OSC 2 x 3."),
     ("SUB", "Sub-Oszillator, 1 oder 2 Oktaven tiefer, Sinus oder Rechteck."),
+    ("DRIVE", "Sättigung im Mixer vor den Filtern. Leise Signale bleiben gleich, laute werden wärmer und dichter. 0 = sauber, Standard 0.2."),
     ("NOISE COLOR", "Paar von Rauschfarben (red + white, red + purple, white + purple) mit Mix-Regler."),
     ("NOISE ATTACK / RELEASE / SUSTAIN", "Eigene kleine Hüllkurve für das Rauschen, für Chiffs und Atem."),
   ]),
@@ -204,6 +208,7 @@ CONTENT = {
     ("BASS", "Spielt eine Bassnote eine oder zwei Oktaven unter der Taste. Klick: OFF, -1 OCT, -2 OCT."),
     ("LEARN / SILENT", "LEARN: Akkord spielen und hören, LEARN aus. SILENT: dasselbe ohne Ton. Der Typ springt auf LEARNED."),
     ("MULTI TRIGGER", "Startet die Hüllkurven bei jeder neuen Taste neu, auch bei legato."),
+    ("ANALOG", "Analog-Charakter: Jede Stimme bekommt eigene kleine Abweichungen bei Stimmung, Filter und Pegel, dazu eine langsame Tonhöhen-Drift. 0 = sauber digital, Standard 0.3."),
     ("BEND, MOD WHEEL", "Pitch-Bend-Bereich 0 bis 24 Halbtöne, Modrad-Vibrato 0 bis 12."),
   ]),
   ("#ff4d5e", "EFFEKTE (3 Slots)", [
@@ -224,6 +229,7 @@ CONTENT = {
     ("CLIP", "Knack-Clipper vor dem Volume: bis +24 dB in eine Kurve von weich bis hart, 4x Oversampling. 0 % lässt den Klang unverändert. Ideal, um Bässe anzuschieben."),
     ("VOLUME", "Ausgangspegel nach dem Clipper. Ein Limiter hält die Spitzen bei -1 dBFS."),
     ("PANIC", "Stoppt alle Noten und schaltet HOLD aus."),
+    ("HQ 2X", "Rechnet die Stimmen mit doppelter Abtastrate: weniger digitale Artefakte bei hohen Tönen, FM, Sync und Drive. Etwa doppelte CPU-Last. Standardmässig an."),
   ]),
   ("#4fb8ee", "PRESETS (oben im Display)", [
     ("< / >", "Blättert durch alle Presets: Init und die Werks-Presets, dann deine eigenen."),
