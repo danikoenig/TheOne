@@ -100,7 +100,7 @@ int main (int argc, char** argv)
     R (52, 66, "lad_cut", 0.3f, 0.62f);
     R (66, 75.5, "lad_cut", 0.62f, 0.36f);
     // 76-88: HQ 2X (OUT · SEQ), Sync-Lead
-    prog (76, 60);
+    prog (76, 56);
     S (76, "out_vol", 0.72f);
     Z (76, 8);
     N (76.1, 64, 1.9); N (78.1, 67, 0.9); N (79.1, 69, 0.9); N (80.1, 72, 2.9); N (83.1, 71, 0.9); N (84.1, 69, 1.9); N (86.1, 67, 1.8);
@@ -113,7 +113,7 @@ int main (int argc, char** argv)
         prog (b0, car[i]);
         S (b0 + 0.02, "out_vol", 0.72f);
         const bool chordPreset = car[i] >= 71 && car[i] <= 73;
-        if (chordPreset) { N (b0 + 0.1, 57, 1.6, 0.85f); N (b0 + 2.1, 55, 1.6, 0.85f); }
+        if (chordPreset) { N (b0 + 0.1, car[i] == 73 ? 52 : 57, 1.6, 0.85f); N (b0 + 2.1, car[i] == 73 ? 52 : 50, 1.6, 0.85f); }   // a-Moll: Am / Dm (Dom9 nur auf E = Dominante)
         else if (car[i] == 67) { const int m[6] = { 69, 72, 76, 79, 76, 72 }; for (int k = 0; k < 6; ++k) N (b0 + 0.1 + k * 0.6, m[k], 0.5, 0.8f); }
         else { chord (b0 + 0.1, { 57, 60, 64, 67 }, 1.7, 0.75f); chord (b0 + 2.1, { 55, 59, 62, 67 }, 1.7, 0.75f); }
     }
@@ -121,23 +121,23 @@ int main (int argc, char** argv)
     prog (120, 32);
     S (120, "out_vol", 0.8f);
     Z (120, 3);
-    const int roots[4] = { 57, 53, 55, 52 };
+    const int roots[4] = { 57, 50, 52, 57 };   // Am7 - Dm7 - Em7 - Am7 (alles in a-Moll)
     for (int bar = 30; bar < 36; ++bar)
         for (double off : { 0.5, 1.5, 2.5, 3.5 })
             N (bar * 4.0 + off, roots[(bar - 30) % 4], 0.3, 0.85f);
-    S (124, "v_ctype", 10); S (130, "v_ctype", 3); S (134, "v_ctype", 11); S (138, "v_cvoice", 3); S (140, "v_cbass", 1);
+    S (124, "v_ctype", 4); S (128, "v_cvoice", 1); S (132, "v_cinv", 1); S (136, "v_cvoice", 3); S (140, "v_cbass", 1);
     // 144-172: Sequencer (OUT · SEQ)
     prog (144, 79);
     S (144, "out_vol", 0.78f);
     Z (144, 8);
     N (144.1, 45, 27.5, 0.8f);
-    S (150, "seq_p6", 7); S (152, "seq_o10", 1); S (154, "seq_sl8", 1); S (156, "seq_rndp", 1); S (156, "seq_rnd", 0.3f);
+    S (150, "seq_p6", 7); S (152, "seq_o10", 1); S (154, "seq_sl8", 1); S (156, "seq_rnda", 1); S (156, "seq_rnd", 0.4f);
     R (146, 170, "lad_cut", 0.3f, 0.52f);
     // 172-188: Dub Delay (FX)
     prog (172, 70);
     S (172, "out_vol", 0.72f);
     Z (172, 5);
-    for (int bar = 43; bar < 47; ++bar) { N (bar * 4.0 + 0.5, 57, 0.3, 0.85f); N (bar * 4.0 + 2.5, 55, 0.3, 0.8f); }
+    for (int bar = 43; bar < 47; ++bar) { N (bar * 4.0 + 0.5, 57, 0.3, 0.85f); N (bar * 4.0 + 2.5, bar % 2 ? 50 : 52, 0.3, 0.8f); }   // Am7 / Dm7 / Em7
     R (176, 184, "fx1_p2", 0.55f, 0.66f);
     R (185, 187.8, "fx1_mix", 0.5f, 0.0f);
     // 188-208: zurueck zu ALL, Pad zum Schluss
