@@ -78,7 +78,11 @@ bool TheOneProcessor::isBusesLayoutSupported (const BusesLayout& l) const
 void TheOneProcessor::prepareToPlay (double sr, int blockSize)
 {
     sampleRate = sr;
-    synth.prepare (sr);
+    synthOS = std::make_unique<dsp::Oversampling<float>> (2, 1, dsp::Oversampling<float>::filterHalfBandPolyphaseIIR, true, false);
+    synthOS->initProcessing ((size_t) std::max (blockSize, 8192));
+    scratch2.setSize (2, 2 * std::max (blockSize, 8192), false, false, true);
+    hqActive = P[(size_t) TO::OUT0 + TO::OUT_HQ] > 0.5f;
+    synth.prepare (hqActive ? 2.0 * sr : sr);
     fx.prepare (sr);
     scratch.setSize (2, std::max (blockSize, 8192), false, false, true);
     down.fill (false);
@@ -95,7 +99,19 @@ void TheOneProcessor::prepareToPlay (double sr, int blockSize)
     os->initProcessing ((size_t) std::max (blockSize, 8192));
     os->reset();
     clipS.reset (sr * 4.0, 0.03); clipS.setCurrentAndTargetValue (1.0f);
-    setLatencySamples (laLen + (int) std::lround (os->getLatencyInSamples()));
+    baseLatency = laLen + (int) std::lround (os->getLatencyInSamples());
+    synthOS->reset();
+    setLatencySamples (baseLatency + (hqActive ? (int) std::lround (synthOS->getLatencyInSamples()) : 0));
+}
+
+void TheOneProcessor::setHQ (bool on)
+{
+    // Umschalten: Stimmen neu vorbereiten (kurz stumm), Latenz melden
+    hqActive = on;
+    synth.prepare (on ? 2.0 * sampleRate : sampleRate);
+    down.fill (false);
+    if (synthOS) synthOS->reset();
+    setLatencySamples (baseLatency + (on && synthOS ? (int) std::lround (synthOS->getLatencyInSamples()) : 0));
 }
 
 void TheOneProcessor::applyChord (const std::vector<int>& iv)
@@ -444,8 +460,13 @@ void TheOneProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer& midi
     keyboardState.processNextMidiBuffer (midi, 0, numSamples, true);
     runSequencer (midi, numSamples, bpm, learn, hostPlaying, ppq);
 
+    const bool wantHQ = P[(size_t) TO::OUT0 + TO::OUT_HQ] > 0.5f;
+    if (wantHQ != hqActive) setHQ (wantHQ);
     float* L = scratch.getWritePointer (0);
     float* R = scratch.getWritePointer (1);
+    const int osf = hqActive ? 2 : 1;
+    float* SL = hqActive ? scratch2.getWritePointer (0) : L;
+    float* SR = hqActive ? scratch2.getWritePointer (1) : R;
     int pos = 0;
     auto renderTo = [&] (int end)
     {
@@ -453,7 +474,7 @@ void TheOneProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer& midi
         {
             synth.setBend (std::clamp (midiBend + uiBend.load(), -1.0f, 1.0f));
             synth.setModWheel (std::max (midiMod, uiMod.load()));
-            synth.process (L + pos, R + pos, end - pos, bpm);
+            synth.process (SL + pos * osf, SR + pos * osf, (end - pos) * osf, bpm);
             pos = end;
         }
     };
@@ -491,6 +512,15 @@ void TheOneProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer& midi
         if (m.isAllNotesOff() || m.isAllSoundOff()) { synth.allNotesOff(); down.fill (false); }
     }
     renderTo (numSamples);
+    if (hqActive)
+    {   // 2x -> 1x: Hochtast-Puffer holen, mit den Stimmen fuellen, dezimieren
+        dsp::AudioBlock<float> base (scratch.getArrayOfWritePointers(), 2, (size_t) numSamples);
+        base.clear();
+        auto up = synthOS->processSamplesUp (base);
+        for (int ch = 0; ch < 2; ++ch)
+            std::copy (scratch2.getReadPointer (ch), scratch2.getReadPointer (ch) + 2 * numSamples, up.getChannelPointer ((size_t) ch));
+        synthOS->processSamplesDown (base);
+    }
     { uint64_t lo, hi; synth.soundingNotes (lo, hi); genLo.store (lo); genHi.store (hi); }
 
     fx.process (L, R, numSamples, P.data(), bpm);

@@ -105,6 +105,12 @@ private:
     float limState = 1.0f;
     juce::SmoothedValue<float> volS, clipS;
     std::unique_ptr<juce::dsp::Oversampling<float>> os;   // Knack-Clipper, 4x
+    // HQ: Stimmen laufen mit doppelter Abtastrate, danach Halbband-Dezimierung
+    std::unique_ptr<juce::dsp::Oversampling<float>> synthOS;
+    juce::AudioBuffer<float> scratch2;
+    bool hqActive = false;
+    int baseLatency = 0;
+    void setHQ (bool on);
     // Ausgangs-Limiter mit 1.5 ms Vorschau (verzerrt nicht wie ein Clipper)
     std::vector<float> laL, laR;
     int laPos = 0, laLen = 72;

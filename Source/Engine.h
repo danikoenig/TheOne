@@ -67,6 +67,10 @@ struct Voice
     struct Pend { int key = 0, note = 0, u = 0, U = 1, ci = 0, idx = 0; float vel = 1; bool retrig = true, mono = false, relEarly = false; } pend;
     bool pending = false;
     int fade = 0;
+    // Analog-Charakter: feste Streuung je Stimme (wie Abgleich-Toleranzen) + langsame Drift
+    float offP[3] = { 0, 0, 0 }, offC = 0, offA = 0;
+    float drift[4] = { 0, 0, 0, 0 }, driftT[4] = { 0, 0, 0, 0 };
+    int driftTimer = 0;
 };
 
 class Synth

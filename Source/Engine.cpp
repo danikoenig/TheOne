@@ -106,6 +106,8 @@ static inline float softTanh (float x)
     if (x < -3.0f) return -1.0f;
     return x * (27.0f + x * x) / (27.0f + 9.0f * x * x);
 }
+// sanfte Saettigung mit Steigung 1 um Null (fuer Filterstufen)
+static inline float satStage (float x, float h) { return softTanh (x * h) / h; }
 
 //==============================================================================
 // LFO
@@ -129,7 +131,13 @@ void Synth::prepare (double sampleRate)
 {
     sr = sampleRate;
     uint32_t seed = 12345u;
-    for (auto& v : voices) { v = Voice(); seed = seed * 1664525u + 1013904223u; v.rng.s = seed | 1u; }
+    for (auto& v : voices)
+    {
+        v = Voice(); seed = seed * 1664525u + 1013904223u; v.rng.s = seed | 1u;
+        for (auto& o : v.offP) o = v.rng.next();
+        v.offC = v.rng.next(); v.offA = v.rng.next();
+        for (int k = 0; k < 4; ++k) { v.driftT[k] = v.rng.next(); v.drift[k] = v.driftT[k]; }
+    }
     grng.s = 99991u;
     for (auto& l : glfo) l = Lfo();
     monoStack.clear();
@@ -492,8 +500,15 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
     const bool svfSer = p[FIL0 + F_SVF_SER] > 0.5f;
     const int ladMode = (int) std::lround (p[FIL0 + F_LAD_MODE]);
     const int ladSlope = (int) std::lround (p[FIL0 + F_LAD_SLOPE]);
-    const float vib0 = 0.0f;
-    (void) vib0;
+    // Analog-Charakter und Mixer-Drive
+    const float analog = p[COM0 + C_ANALOG];
+    const float staticCents = analog * 4.0f, driftCents = analog * 6.0f;
+    const float cutOff = analog * (0.10f * v.offC), cutDrift = analog * 0.06f;
+    const float ampVar = 1.0f + analog * 0.07f * v.offA;
+    const float driftCoef = 1.0f - std::exp (-2.0f * kPi * 1.1f / fsr);
+    const float drive = p[MIX0 + MX_DRIVE];
+    const float dG = 1.0f + drive * 3.0f, dBias = 0.12f * drive;
+    const float dNorm = 1.0f / (dG * 0.5f * (1.0f - dBias * dBias * 0.6f)), dB0 = softTanh (dBias);
 
     float envOut[3] = { 0, 0, 0 };
     for (int i = 0; i < n; ++i)
@@ -533,6 +548,17 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
             lv[l] = raw * g;
         }
 
+        // Analog-Drift: zufaellige Zielwerte, weich angefahren
+        if (analog > 0.0f)
+        {
+            if (--v.driftTimer <= 0)
+            {
+                for (int k = 0; k < 4; ++k) v.driftT[k] = v.rng.next();
+                v.driftTimer = (int) (fsr * (0.18f + 0.22f * (0.5f + 0.5f * v.rng.next())));
+            }
+            for (int k = 0; k < 4; ++k) v.drift[k] += (v.driftT[k] - v.drift[k]) * driftCoef;
+        }
+
         // Tonhoehe
         const float vib = lv[0] * vibDepth;
         const float extra = bendSemis + vib + mePitch * egM + (l4dest == 0 ? lv[3] * l4amt * 12.0f : 0.0f);
@@ -542,7 +568,8 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
         {
             const float trk = p[oscP (k, O_TRACK)];
             const float semis = (60.0f + (notePitch - 60.0f) * trk) + extra - 69.0f
-                                + 12.0f * (p[oscP (k, O_OCT)] - 2.0f) + p[oscP (k, O_FREQ)];
+                                + 12.0f * (p[oscP (k, O_OCT)] - 2.0f) + p[oscP (k, O_FREQ)]
+                                + 0.01f * (staticCents * v.offP[k] + driftCents * v.drift[k]);
             const float f = 440.0f * std::exp2 (semis * (1.0f / 12.0f)) + p[oscP (k, O_BEAT)];
             inc[k] = std::clamp (f * dtS, 0.0f, 0.45f);
         }
@@ -647,6 +674,11 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
         const float sig[6] = { val[0] * lvl[0], val[1] * lvl[1], val[2] * lvl[2], ring * lvl[3], noise * lvl[4], sub * lvl[5] };
         float busS = 0.0f, busL = 0.0f;
         for (int j = 0; j < 6; ++j) { busS += sig[j] * rs[j]; busL += sig[j] * rl[j]; }
+        if (drive > 0.001f)
+        {   // Mixer-Drive: leise Signale bleiben gleich laut, laute werden weich verdichtet (leicht asymmetrisch)
+            busS = (softTanh (dG * 0.5f * busS + dBias) - dB0) * dNorm;
+            busL = (softTanh (dG * 0.5f * busL + dBias) - dB0) * dNorm;
+        }
 
         // Filter-Koeffizienten (alle 4 Samples)
         if ((i & 3) == 0)
@@ -654,7 +686,7 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
             const float l2 = lv[1];
             const float l4c = l4dest == 1 ? lv[3] * l4amt : 0.0f;
             const float resMod = (l4dest == 2 ? lv[3] * l4amt * 0.5f : 0.0f) + (medest == 4 ? egM * meamt * 0.5f : 0.0f);
-            const float keyT = (notePitch - 60.0f) * (1.0f / 12.0f);
+            const float keyT = (notePitch - 60.0f) * (1.0f / 12.0f) + cutOff + cutDrift * v.drift[3];
             const float fmS = v.out[(int) std::lround (p[FIL0 + F_SVF_FMSRC])];
             const float fmL = v.out[(int) std::lround (p[FIL0 + F_LAD_FMSRC])];
             const float octS = p[FIL0 + F_SVF_KEY] * keyT + 7.0f * p[FIL0 + F_SVF_EG] * egF + 3.0f * p[FIL0 + F_SVF_LFO] * l2
@@ -684,7 +716,7 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
                 const float hp = (x - (k + g) * s.s1 - s.s2) / (1.0f + g * (k + g));
                 const float bp = g * hp + s.s1;
                 const float lp = g * bp + s.s2;
-                s.s1 = g * hp + bp;
+                s.s1 = satStage (g * hp + bp, 0.45f);   // Resonanz leicht gesaettigt
                 s.s2 = g * bp + lp;
                 switch (svfMode)
                 {
@@ -701,16 +733,17 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
         // Ladder
         float ladOut;
         {
-            const float x = busL + (serial ? svfOut : 0.0f);
+            // Bass-Ausgleich bei Resonanz (Teilkompensation), Saettigung in allen vier Stufen
+            const float x = (busL + (serial ? svfOut : 0.0f)) * (1.0f + 0.5f * v.kL);
             const float G = v.gL / (1.0f + v.gL), a = 1.0f - G;
             const float G2 = G * G, G3 = G2 * G, G4 = G3 * G;
             float* s = v.lad.s;
             const float Sg = G3 * a * s[0] + G2 * a * s[1] + G * a * s[2] + a * s[3];
             const float u = softTanh ((x - v.kL * Sg) / (1.0f + v.kL * G4));
             const float y1 = G * u + a * s[0];
-            const float y2 = G * y1 + a * s[1];
-            const float y3 = G * y2 + a * s[2];
-            const float y4 = G * y3 + a * s[3];
+            const float y2 = G * satStage (y1, 0.6f) + a * s[1];
+            const float y3 = G * satStage (y2, 0.6f) + a * s[2];
+            const float y4 = G * satStage (y3, 0.6f) + a * s[3];
             s[0] = 2.0f * y1 - s[0]; s[1] = 2.0f * y2 - s[1]; s[2] = 2.0f * y3 - s[2]; s[3] = 2.0f * y4 - s[3];
             if (ladMode == 0)
                 ladOut = ladSlope == 0 ? y1 : (ladSlope == 1 ? y2 : (ladSlope == 2 ? y3 : y4));
@@ -730,7 +763,7 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
         if (! std::isfinite (y)) { v.svfA = Svf(); v.svfB = Svf(); v.lad = Ladder(); y = 0.0f; }
 
         // VCA + Pan
-        float amp = egA * 0.3f;
+        float amp = egA * 0.3f * ampVar;
         if (l4dest == 3) amp *= std::max (0.0f, 1.0f + 0.5f * l4amt * lv[3]);
         y *= amp;
         if (v.pending) { if (v.fade > 0) { y *= (float) v.fade / (float) kFade; --v.fade; } else y = 0.0f; }
