@@ -46,11 +46,21 @@ public:
         auto bar = Rectangle<float> (a.getX(), a.getY() + 70.0f, a.getWidth(), 22.0f);
         g.setGradientFill (ColourGradient (Col::led.darker (0.15f), 0, bar.getY(), Col::led.darker (0.6f), 0, bar.getBottom(), false));
         g.fillRect (bar);
+        // Nach einem Preset-Wechsel: Kategorie und Name zeigen, bis ein Regler bedient wird
+        const String pn = proc.currentPresetName();
+        if (pn != lastPreset) { lastPreset = pn; rName.clear(); rValue.clear(); }
+        String barText = rName.toUpperCase(), valText = rValue;
+        if (rName.isEmpty())
+        {
+            const int dash = pn.indexOf (" - ");
+            barText = dash > 0 ? pn.substring (0, dash).toUpperCase() : String ("PRESET");
+            valText = dash > 0 ? pn.substring (dash + 3) : (pn.isEmpty() ? String ("Init") : pn);
+        }
         g.setColour (Colours::white);
         g.setFont (F (12.5f).withExtraKerningFactor (0.06f));
-        g.drawText (rName.isEmpty() ? String ("INIT") : rName.toUpperCase(), bar.reduced (8.0f, 0.0f).toNearestInt(), Justification::centredLeft, false);
-        g.setFont (F (34.0f));
-        g.drawText (rValue.isEmpty() ? String ("-") : rValue, Rectangle<int> ((int) a.getX(), (int) a.getY() + 98, (int) a.getWidth(), 42), Justification::centred, false);
+        g.drawText (barText, bar.reduced (8.0f, 0.0f).toNearestInt(), Justification::centredLeft, false);
+        g.setFont (F (valText.length() > 16 ? 26.0f : 34.0f));
+        g.drawFittedText (valText.isEmpty() ? String ("-") : valText, Rectangle<int> ((int) a.getX(), (int) a.getY() + 98, (int) a.getWidth(), 42), Justification::centred, 1, 0.8f);
 
         // Oszilloskop
         auto sc = Rectangle<float> (a.getX(), a.getY() + 150.0f, a.getWidth(), 108.0f);
@@ -95,7 +105,7 @@ public:
 
 private:
     TheOneProcessor& proc;
-    String rName, rValue;
+    String rName, rValue, lastPreset;
 };
 
 //==============================================================================

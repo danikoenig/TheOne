@@ -96,27 +96,26 @@ int main (int argc, char** argv)
     S (52, "out_vol", 0.78f);
     for (int bar = 13; bar < 19; ++bar)
         for (int k = 0; k < 8; ++k) N (bar * 4.0 + k * 0.5, riff[k], 0.35, k % 4 == 0 ? 1.0f : 0.7f);
-    R (52, 64, "lad_res", 0.2f, 0.78f);
+    R (52, 64, "lad_res", 0.2f, 0.62f);
     R (52, 66, "lad_cut", 0.3f, 0.62f);
     R (66, 75.5, "lad_cut", 0.62f, 0.36f);
-    // 76-88: HQ 2X (OUT · SEQ), Sync-Lead
-    prog (76, 56);
-    S (76, "out_vol", 0.72f);
-    Z (76, 8);
-    N (76.1, 64, 1.9); N (78.1, 67, 0.9); N (79.1, 69, 0.9); N (80.1, 72, 2.9); N (83.1, 71, 0.9); N (84.1, 69, 1.9); N (86.1, 67, 1.8);
-    // 88-120: 83 PRESETS (DISPLAY), alle 4 Beats ein anderes
-    Z (88, 4);
-    const int car[8] = { 71, 72, 73, 64, 62, 67, 65, 83 };
-    for (int i = 0; i < 8; ++i)
-    {
-        const double b0 = 88.0 + i * 4.0;
-        prog (b0, car[i]);
-        S (b0 + 0.02, "out_vol", 0.72f);
-        const bool chordPreset = car[i] >= 71 && car[i] <= 73;
-        if (chordPreset) { N (b0 + 0.1, car[i] == 73 ? 52 : 57, 1.6, 0.85f); N (b0 + 2.1, car[i] == 73 ? 52 : 50, 1.6, 0.85f); }   // a-Moll: Am / Dm (Dom9 nur auf E = Dominante)
-        else if (car[i] == 67) { const int m[6] = { 69, 72, 76, 79, 76, 72 }; for (int k = 0; k < 6; ++k) N (b0 + 0.1 + k * 0.6, m[k], 0.5, 0.8f); }
-        else { chord (b0 + 0.1, { 57, 60, 64, 67 }, 1.7, 0.75f); chord (b0 + 2.1, { 55, 59, 62, 67 }, 1.7, 0.75f); }
-    }
+    // 76-120: 83 PRESETS (DISPLAY) - drei Presets, von Hand gespielt, alles in a-Moll
+    Z (76, 4);
+    prog (76, 72);                                   // Chord - Detroit Strings (Min9)
+    S (76.02, "out_vol", 0.72f);
+    N (76.1, 57, 6.6, 0.8f);                         // Am9
+    N (83.1, 50, 6.6, 0.8f);                         // Dm9
+    prog (90, 21);                                   // Keys - Poly Synth
+    S (90.02, "out_vol", 0.72f);
+    chord (90.1, { 57, 60, 64, 67 }, 1.5, 0.8f); chord (92.1, { 57, 60, 64, 67 }, 1.5, 0.75f);   // Am7
+    chord (94.1, { 53, 57, 60, 64 }, 1.5, 0.8f); chord (96.1, { 53, 57, 60, 64 }, 1.5, 0.75f);   // Fmaj7
+    chord (98.1, { 55, 59, 62, 67 }, 1.5, 0.8f);                                                  // G
+    chord (100.1, { 57, 60, 64, 67 }, 3.4, 0.8f);                                                 // Am7
+    prog (104, 16);                                  // Lead - Fat Three
+    S (104.02, "out_vol", 0.7f);
+    N (104.1, 64, 1.4); N (106.1, 67, 0.4); N (106.6, 69, 1.4); N (108.6, 72, 2.4);
+    N (111.1, 71, 0.9); N (112.1, 69, 0.9); N (113.1, 67, 0.9); N (114.1, 64, 3.6);
+
     // 120-144: Akkorde (VOICE · CHORD)
     prog (120, 32);
     S (120, "out_vol", 0.8f);
