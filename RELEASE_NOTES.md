@@ -1,5 +1,8 @@
 Free polyphonic synth plug-in for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
 
+### New in v3.0.1
+- Display: after loading a preset the readout shows its category and name instead of "INIT", until you touch a control
+
 ### New in v3.0.0 – sound update
 - **ANALOG** (Voice Allocation): each voice gets its own small offsets in tuning, filter and level plus a slow pitch drift, like a real analog polysynth. 0 = clean digital
 - **DRIVE** (Mixer): warm saturation before the filters; quiet signals stay unchanged, loud ones get denser
