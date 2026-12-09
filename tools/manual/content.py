@@ -28,6 +28,7 @@ CONTENT = {
     ("ZOOM BAR", "The bar at the top shows ALL and eight sections: LFO, OSC, VOICE / CHORD, DISPLAY, FX, MIXER / FILTER, ENVELOPES, OUT / SEQ. Click one and the view zooms in so that section fills the window."),
     ("WORK IN THE ZOOM", "All controls work as usual, only bigger. The keyboard stays visible at the bottom, the sound keeps running."),
     ("DOUBLE-CLICK", "Double-click a free spot inside a section to zoom to it. Double-click again, click the darkened area, press Esc or click ALL to go back."),
+    ("VALUE READOUT", "While zoomed, the display is hidden. So the name and value of the control you touch show in the zoom bar at the top (they stay after you let go) and in a small bubble next to the knob while you turn it."),
   ]),
   ("#ff7a2f", "OSCILLATORS (1 to 3)", [
     ("OCTAVE", "32', 16', 8' (default), 4' or 2'."),
@@ -152,6 +153,7 @@ CONTENT = {
     ("ZOOM-LEISTE", "Die Leiste oben zeigt ALL und acht Sektionen: LFO, OSC, VOICE / CHORD, DISPLAY, FX, MIXER / FILTER, ENVELOPES, OUT / SEQ. Ein Klick zoomt die Ansicht, bis diese Sektion das Fenster füllt."),
     ("IM ZOOM ARBEITEN", "Alle Regler funktionieren wie gewohnt, nur grösser. Die Tastatur bleibt unten sichtbar, der Sound läuft weiter."),
     ("DOPPELKLICK", "Doppelklick auf eine freie Stelle einer Sektion zoomt dorthin. Nochmals Doppelklick, Klick auf den abgedunkelten Bereich, Esc oder ALL führt zurück."),
+    ("WERTANZEIGE", "Im Zoom ist das Display ausgeblendet. Name und Wert des Reglers, den du berührst, stehen darum in der Zoom-Leiste oben (sie bleiben nach dem Loslassen stehen) und in einer kleinen Blase beim Regler, solange du ihn drehst."),
   ]),
   ("#ff7a2f", "OSZILLATOREN (1 bis 3)", [
     ("OCTAVE", "32', 16', 8' (Grundstellung), 4' oder 2'."),
