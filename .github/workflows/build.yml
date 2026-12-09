@@ -2,7 +2,7 @@ name: Build macOS (Apple Silicon)
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'test-*' ]
     tags: [ 'v*' ]
   workflow_dispatch:
 
