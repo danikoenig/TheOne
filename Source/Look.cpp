@@ -164,9 +164,18 @@ void KnobCtl::init (int size, bool big)
     setSize (size, size + labelH);
 }
 
-void KnobCtl::announce()
+void KnobCtl::announce (bool dragging)
 {
-    if (show) show (fullName, valueText ? valueText (slider.getValue()) : String (slider.getValue(), 2));
+    const String v = valueText ? valueText (slider.getValue()) : String (slider.getValue(), 2);
+    if (show) show (fullName, v);
+    if (auto* ed = findParentComponentOfClass<AudioProcessorEditor>())
+        if (auto* sink = dynamic_cast<ReadoutSink*> (ed)) sink->knobTouched (*this, fullName, v, dragging);
+}
+
+void KnobCtl::release()
+{
+    if (auto* ed = findParentComponentOfClass<AudioProcessorEditor>())
+        if (auto* sink = dynamic_cast<ReadoutSink*> (ed)) sink->knobReleased();
 }
 
 void KnobCtl::paint (Graphics& g)

@@ -2,7 +2,7 @@
 #include "PluginProcessor.h"
 #include "Look.h"
 
-class TheOneEditor : public juce::AudioProcessorEditor
+class TheOneEditor : public juce::AudioProcessorEditor, public ReadoutSink
 {
 
 public:
@@ -19,6 +19,7 @@ public:
     static constexpr int kKeysH = 106;          // Tastatur-Streifen unten (744..850)
     class Content;
     class ZoomBar;
+    class ValueBubble;
 
     // Sektions-Zoom: 0 = ALL, 1.. = Gruppen. animate = false springt sofort (Tests/Reel)
     void setZoom (int group, bool animate = true);
@@ -26,10 +27,16 @@ public:
     void stepZoomForTest (float seconds);       // Animation ohne Timer weiterlaufen lassen
     static int numZoomGroups();
     static juce::String zoomGroupName (int g);
+
+    // Wertanzeige in der Zoom-Ansicht: Streifen in der Leiste oben + Bubble am Regler
+    void knobTouched (juce::Component& src, const juce::String& name, const juce::String& value, bool dragging) override;
+    void knobReleased() override;
+    void showReadout (const juce::String& name, const juce::String& value);   // Streifen oben
 private:
     TheOneProcessor& proc;
     std::unique_ptr<Content> content;
     std::unique_ptr<ZoomBar> zoomBar;
+    std::unique_ptr<ValueBubble> bubble;
     juce::Component holder;                     // beschneidet den sichtbaren Ausschnitt
     std::unique_ptr<KeyboardView> zoomKeys;
     struct Dim : juce::Component

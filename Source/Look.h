@@ -37,6 +37,14 @@ public:
 
 void drawLed (juce::Graphics& g, juce::Rectangle<float> r, bool on, juce::Colour c = Col::led);
 
+// Empfaenger fuer Regler-Anzeigen (der Editor: Wert-Bubble und Streifen in der Zoom-Ansicht)
+struct ReadoutSink
+{
+    virtual ~ReadoutSink() = default;
+    virtual void knobTouched (juce::Component& src, const juce::String& name, const juce::String& value, bool dragging) = 0;
+    virtual void knobReleased() = 0;
+};
+
 // Drehregler im Stil des Originals (Label oben, Wert erscheint im LCD)
 class KnobCtl : public juce::Component
 {
@@ -45,15 +53,17 @@ public:
     KnobCtl (const juce::String& label, int size, ShowFn show, juce::NormalisableRange<double> range, double def, const juce::String& fullName);
     void paint (juce::Graphics&) override;
     void resized() override;
-    void mouseEnter (const juce::MouseEvent&) override { announce(); }
-    void mouseDown (const juce::MouseEvent&) override { announce(); }
-    void mouseDrag (const juce::MouseEvent&) override { announce(); }
+    void mouseEnter (const juce::MouseEvent&) override { announce (false); }
+    void mouseDown (const juce::MouseEvent&) override { announce (true); }
+    void mouseDrag (const juce::MouseEvent&) override { announce (true); }
+    void mouseUp (const juce::MouseEvent&) override { release(); }
     void setLabel (const juce::String& s) { label = s; repaint(); }
     void setValueText (std::function<juce::String (double)> f) { valueText = f; }
     juce::Slider slider;
     juce::String fullName;
 private:
-    void announce();
+    void announce (bool dragging);
+    void release();
     void init (int size, bool big);
     juce::String label;
     ShowFn show;

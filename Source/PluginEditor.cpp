@@ -469,13 +469,14 @@ struct Cap { String text; int x, y; float size; bool center; };
 class TheOneEditor::Content : public Component, private Timer
 {
 public:
+    std::function<void (const String&, const String&)> onReadout;   // Wertanzeige in der Zoom-Leiste
     explicit Content (TheOneProcessor& p)
         : proc (p), apvts (p.apvts), lcd (p), keys (p.keyboardState),
           pitchWheel ("PITCH", true, [this] (float v) { proc.uiBend.store (v); }),
           modWheel ("MOD", false, [this] (float v) { proc.uiMod.store (v); })
     {
         setLookAndFeel (&look);
-        show = [this] (const String& n, const String& v) { lcd.setReadout (n, v); };
+        show = [this] (const String& n, const String& v) { lcd.setReadout (n, v); if (onReadout) onReadout (n, v); };
         buildLeft();
         buildCenter();
         buildRight();
@@ -485,7 +486,7 @@ public:
         addAndMakeVisible (lcd);
         addAndMakeVisible (presets);
         presets.setBounds (852, 70, 374, 24);
-        presets.show = [this] (const String& n, const String& v) { lcd.setReadout (n, v); };
+        presets.show = [this] (const String& n, const String& v) { lcd.setReadout (n, v); if (onReadout) onReadout (n, v); };
         lcd.setBounds (838, 26, 394, 310);
         addAndMakeVisible (pitchWheel); addAndMakeVisible (modWheel);
         pitchWheel.setBounds (50, 750, 50, 94);
@@ -1104,16 +1105,30 @@ public:
             g.setFont (F (9.5f * s).withExtraKerningFactor (0.08f));
             g.drawText (zoomGroupName (i), r, Justification::centred, false);
         }
+        if (ed.getZoom() != 0 && rName.isNotEmpty())   // zuletzt beruehrter Regler, bleibt nach dem Loslassen stehen
+        {
+            const float x0 = 1190.0f * s, w = 620.0f * s;
+            auto area = Rectangle<float> (x0, 3.0f * s, w, (float) getHeight() - 6.0f * s);
+            g.setColour (Colour (0xff1d1f24)); g.fillRoundedRectangle (area, 4.0f * s);
+            g.setColour (Colour (0xff2b2e35)); g.drawRoundedRectangle (area, 4.0f * s, 1.0f);
+            auto inner = area.reduced (10.0f * s, 0.0f);
+            g.setColour (Col::textDim); g.setFont (F (9.5f * s).withExtraKerningFactor (0.08f));
+            g.drawText (rName.toUpperCase(), inner.withTrimmedRight (inner.getWidth() * 0.42f), Justification::centredLeft, true);
+            g.setColour (Acc::fx); g.setFont (F (13.0f * s));
+            g.drawText (rValue, inner.removeFromRight (inner.getWidth() * 0.42f), Justification::centredRight, true);
+        }
         g.setColour (Col::textDim);
         g.setFont (F (8.5f * s, false));
         g.drawText (String::fromUTF8 ("double-click a section to zoom  \xc2\xb7  Esc = all"), Rectangle<float> ((float) getWidth() - 360.0f * s, 0.0f, 312.0f * s, (float) getHeight()), Justification::centredRight, false);
     }
+    void setReadout (const String& n, const String& v) { rName = n; rValue = v; repaint(); }
     void mouseMove (const MouseEvent& e) override { const int h = hit (e.position); if (h != hover) { hover = h; repaint(); } }
     void mouseExit (const MouseEvent&) override { hover = -1; repaint(); }
     void mouseDown (const MouseEvent& e) override { const int h = hit (e.position); if (h >= 0) ed.setZoom (h == ed.getZoom() && h != 0 ? 0 : h); }
 private:
     TheOneEditor& ed;
     int hover = -1;
+    String rName, rValue;
     Rectangle<float> cell (int i) const
     {
         const float s = (float) getHeight() / (float) kBarH;
@@ -1122,6 +1137,38 @@ private:
         return Rectangle<float> (x * s, 5.0f * s, w * s, 20.0f * s);
     }
     int hit (Point<float> p) const { for (int i = 0; i < numZoomGroups(); ++i) if (cell (i).contains (p)) return i; return -1; }
+};
+
+// Kleine Wert-Blase neben dem Regler, nur waehrend des Drehens und nur in der Zoom-Ansicht
+class TheOneEditor::ValueBubble : public Component
+{
+public:
+    ValueBubble() { setInterceptsMouseClicks (false, false); }
+    void show (const String& n, const String& v, Rectangle<int> knob, Rectangle<int> limit)
+    {
+        name = n.toUpperCase(); value = v;
+        const float s = (float) limit.getWidth() / (float) kW;
+        const int h = jmax (22, roundToInt (30 * s)), w = jmax (110, roundToInt (190 * s));
+        int x = knob.getCentreX() - w / 2;
+        int y = knob.getY() - h - roundToInt (6 * s);
+        if (y < limit.getY()) y = knob.getBottom() + roundToInt (6 * s);   // oben kein Platz: unter den Regler
+        x = jlimit (limit.getX(), jmax (limit.getX(), limit.getRight() - w), x);
+        setBounds (x, y, w, h);
+        setVisible (true); toFront (false); repaint();
+    }
+    void paint (Graphics& g) override
+    {
+        auto r = getLocalBounds().toFloat().reduced (1.0f);
+        g.setColour (Colour (0xf0121317)); g.fillRoundedRectangle (r, 5.0f);
+        g.setColour (Acc::fx.withAlpha (0.8f)); g.drawRoundedRectangle (r, 5.0f, 1.0f);
+        const float fh = (float) getHeight();
+        g.setColour (Col::textDim); g.setFont (F (fh * 0.30f).withExtraKerningFactor (0.06f));
+        g.drawText (name, r.withHeight (fh * 0.46f).reduced (6.0f, 0.0f), Justification::centred, true);
+        g.setColour (Colours::white); g.setFont (F (fh * 0.42f));
+        g.drawText (value, r.withTrimmedTop (fh * 0.40f).reduced (6.0f, 0.0f), Justification::centred, true);
+    }
+private:
+    String name, value;
 };
 
 Rectangle<float> TheOneEditor::groupRect (int g) const
@@ -1138,10 +1185,12 @@ TheOneEditor::TheOneEditor (TheOneProcessor& p) : AudioProcessorEditor (&p), pro
     zoomBar = std::make_unique<ZoomBar> (*this);
     addAndMakeVisible (*zoomBar);
     addAndMakeVisible (holder);
+    bubble = std::make_unique<ValueBubble>();
     holder.addAndMakeVisible (*content);
     holder.addAndMakeVisible (dim);
     dim.onClickOutside = [this] { setZoom (0); };
     content->setBounds (0, 0, kW, kH);
+    content->onReadout = [this] (const String& n, const String& v) { showReadout (n, v); };
     content->onZoomRequest = [this] (Point<float> pt)
     {
         for (int i = 1; i < numZoomGroups(); ++i)
@@ -1154,6 +1203,7 @@ TheOneEditor::TheOneEditor (TheOneProcessor& p) : AudioProcessorEditor (&p), pro
     zoomKeys->setWantsKeyboardFocus (false);
     zoomKeys->generated = [this] (int n) { const uint64_t m = n < 64 ? proc.genLo.load() : proc.genHi.load(); return ((m >> (n & 63)) & 1) != 0; };
     addChildComponent (*zoomKeys);
+    addChildComponent (*bubble);
     viewCur = viewFrom = viewTo = groupRect (0);
     anim.f = [this]
     {
@@ -1169,12 +1219,28 @@ TheOneEditor::TheOneEditor (TheOneProcessor& p) : AudioProcessorEditor (&p), pro
 
 TheOneEditor::~TheOneEditor() { anim.stopTimer(); }
 
+void TheOneEditor::showReadout (const String& name, const String& value)
+{
+    if (zoomGroup != 0) zoomBar->setReadout (name, value);
+}
+
+void TheOneEditor::knobTouched (Component& src, const String& name, const String& value, bool dragging)
+{
+    if (zoomGroup == 0 || ! dragging) { bubble->setVisible (false); return; }
+    // Position des Reglers im Editor (beruecksichtigt die Zoom-Transformation)
+    auto k = getLocalArea (&src, src.getLocalBounds());
+    bubble->show (name, value, k, holder.getBounds());
+}
+
+void TheOneEditor::knobReleased() { bubble->setVisible (false); }
+
 void TheOneEditor::tickForTest() { content->tick(); if (zoomKeys->isVisible()) zoomKeys->repaint(); }
 
 void TheOneEditor::setZoom (int group, bool animate)
 {
     group = jlimit (0, numZoomGroups() - 1, group);
     zoomGroup = group;
+    bubble->setVisible (false);
     viewFrom = viewCur;
     viewTo = groupRect (group);
     zoomT = animate ? 0.0f : 1.0f;
