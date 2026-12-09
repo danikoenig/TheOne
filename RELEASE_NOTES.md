@@ -73,7 +73,7 @@ Free polyphonic synth plug-in for macOS (Apple Silicon), VST3, Audio Unit and CL
 - **Manuals**: new PDF manuals in English and German, attached to this release (also linked on the download page)
 - Manual covers quick start, every control, recipes and install
 
-**Download `TheOne-Installer.pkg`** and double-click it. macOS blocks it the first time: open System Settings > Privacy & Security and click "Open Anyway". Full guide: see INSTALL.txt in the ZIP or in the repository.
+**Download `TheOne-Installer.pkg`** and double-click it. Full guide: see INSTALL.txt in the ZIP or in the repository.
 
 ### New in v1.4.3
 - No more clicks when voices are stolen: a busy voice fades out in 2 ms before it takes the new note (big unison pads)
