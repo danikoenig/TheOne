@@ -1,5 +1,8 @@
 Free polyphonic synth plug-in for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
 
+### New in v3.1.0
+- Zoom view: the value of the control you touch now shows in the zoom bar at the top (name and value, stays after you let go) and in a small bubble next to the knob while you turn it. The normal view is unchanged, the display shows the value there
+
 ### New in v3.0.1
 - Display: after loading a preset the readout shows its category and name instead of "INIT", until you touch a control
 
