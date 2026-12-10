@@ -622,7 +622,7 @@ public:
         K ("c_lfo3ang", "LFO3>ANG", 10, 88, 48);
         K ("c_lfo3pw", "LFO3>PW", 88, 88, 48);
         K ("c_fm", "FM AMT", 10, 152, 48);
-        K ("c_moddepth", "WHEEL VIB", 88, 152, 48);
+        K ("c_moddepth", "VIB DEPTH", 88, 152, 48);
         Ctext ("RING MOD SOURCES", 10, 214);
         S ("c_ringsrc", 8, 226, 132, 20, false);
         Ctext ("FM ROUTE", 10, 249);

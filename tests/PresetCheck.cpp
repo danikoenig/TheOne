@@ -55,6 +55,21 @@ int main (int argc, char** argv)
             for (auto& kv : pr.v)
                 if (chk.apvts.getParameter (kv.first) == nullptr) { std::printf ("UNKNOWN ID %s in %s\n", kv.first, pr.name); ++bad; }
         std::printf ("id check: %d unknown\n", bad);
+        int oor = 0;
+        for (auto& pr : TO::factoryPrograms())
+            for (auto& kv : pr.v)
+                if (auto* rp = dynamic_cast<RangedAudioParameter*> (chk.apvts.getParameter (kv.first)))
+                {
+                    const auto& rg = rp->getNormalisableRange();
+                    if (kv.second < rg.start - 1e-4f || kv.second > rg.end + 1e-4f)
+                    { std::printf ("OUT OF RANGE %s = %g (%g..%g) in %s\n", kv.first, kv.second, rg.start, rg.end, pr.name); ++oor; }
+                }
+        std::printf ("range check: %d out of range\n", oor);
+        int dup = 0;
+        for (auto& pr : TO::factoryPrograms())
+            for (size_t a = 0; a < pr.v.size(); ++a) for (size_t b = a + 1; b < pr.v.size(); ++b)
+                if (String (pr.v[a].first) == pr.v[b].first) { std::printf ("DUPLICATE %s in %s\n", pr.v[a].first, pr.name); ++dup; }
+        std::printf ("duplicate check: %d\n", dup);
         int au = 0; for (auto* pp : chk.getParameters()) if (pp->isAutomatable()) ++au;
         std::printf ("param count: %d (automatable %d)\n", (int) chk.getParameters().size(), au);
         for (int i = 0; i < chk.getParameters().size(); ++i) { auto* pp = dynamic_cast<AudioProcessorParameterWithID*> (chk.getParameters()[i]); std::printf ("  #%d %s %s\n", i, pp ? pp->paramID.toRawUTF8() : "", chk.getParameters()[i]->getName (40).toRawUTF8()); }

@@ -96,6 +96,8 @@ bool TheOneProcessor::isBusesLayoutSupported (const BusesLayout& l) const
 
 void TheOneProcessor::prepareToPlay (double sr, int blockSize)
 {
+    dcX[0] = dcX[1] = dcY[0] = dcY[1] = 0.0f;
+    dcR = (float) std::exp (-2.0 * MathConstants<double>::pi * 5.0 / (sr > 0 ? sr : 48000.0));
     sampleRate = sr;
     synthOS = std::make_unique<dsp::Oversampling<float>> (2, 1, dsp::Oversampling<float>::filterHalfBandPolyphaseIIR, true, false);
     synthOS->initProcessing ((size_t) std::max (blockSize, 8192));
@@ -542,6 +544,16 @@ void TheOneProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer& midi
     }
     { uint64_t lo, hi; synth.soundingNotes (lo, hi); genLo.store (lo); genHi.store (hi); }
 
+    // DC-Blocker (5 Hz Hochpass): Pulswellen und Asymmetrie erzeugen Gleichspannung, die Headroom frisst
+    {
+        float* ch[2] = { L, R };
+        for (int c = 0; c < 2; ++c)
+        {
+            float x1 = dcX[c], y1 = dcY[c];
+            for (int i = 0; i < numSamples; ++i) { const float x = ch[c][i]; const float y = x - x1 + dcR * y1; x1 = x; y1 = y; ch[c][i] = y; }
+            dcX[c] = x1; dcY[c] = (std::abs (y1) < 1.0e-15f) ? 0.0f : y1;
+        }
+    }
     fx.process (L, R, numSamples, P.data(), bpm);
 
     // KNACK-Clipper (4x Oversampling): CLIP treibt bis +24 dB in die Knack-Kurve, bei 0 unveraendert.

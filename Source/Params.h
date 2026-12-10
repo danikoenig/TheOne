@@ -166,7 +166,7 @@ inline std::vector<PDef> makeDefs()
     F ("c_fm", "FM Amount", 0, 1, 0, dTen);
     C ("c_fmroute", "FM Route", { "1-2", "1-3", "3-1" }, 0);
     F ("c_bend", "Pitch Bend Range", 0, 24, 2, dBend);
-    F ("c_moddepth", "Mod Wheel Vibrato", 0, 12, 1, dSemi);
+    F ("c_moddepth", "Mod Wheel Vibrato Depth", 0, 12, 1, dSemi);
     F ("c_analog", "Analog Drift", 0, 1, 0.3f, dTen);
     C ("c_mwdest", "Mod Wheel Target", { "Off", "Vibrato", "Cutoff", "Resonance", "Drive", "Wave Angle" }, 0);
     F ("c_mwamt", "Mod Wheel Amount", 0, 1, 1, dPct);

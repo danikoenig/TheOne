@@ -91,6 +91,7 @@ private:
     std::vector<int> learnNotes;
     bool lastLearn = false;
     float midiBend = 0.0f, midiMod = 0.0f;
+    float dcX[2] {}, dcY[2] {}, dcR = 0.9993f;   // DC-Blocker am Synth-Ausgang (5 Hz)
     double sampleRate = 44100.0;
     juce::SpinLock chordLock;
     bool chordPending = false;
