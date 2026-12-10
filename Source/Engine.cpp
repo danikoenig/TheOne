@@ -469,7 +469,13 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
     const float l4amt = p[XTR0 + X_L4AMT];
     const int medest = (int) std::lround (p[XTR0 + X_MEDEST]);
     const float meamt = p[XTR0 + X_MEAMT];
-    const float vibDepth = p[COM0 + C_LFO1] * p[COM0 + C_LFO1] * 12.0f + modWheel * p[COM0 + C_MODDEPTH];
+    // Mod-Wheel: Ziel waehlbar (Vibrato wie bisher, Cutoff, Resonanz, Drive, Wave Angle; FX-Sends im Prozessor)
+    const int mwDest = (int) std::lround (p[COM0 + C_MWDEST]);
+    const float mwv = modWheel * p[COM0 + C_MWAMT];
+    const float vibDepth = p[COM0 + C_LFO1] * p[COM0 + C_LFO1] * 12.0f + (mwDest == MW_VIB ? mwv * p[COM0 + C_MODDEPTH] : 0.0f);
+    const float mwCut = mwDest == MW_CUT ? mwv * 5.0f : 0.0f;          // bis +5 Oktaven
+    const float mwRes = mwDest == MW_RES ? mwv * 0.7f : 0.0f;
+    const float mwAng = mwDest == MW_ANGLE ? mwv : 0.0f;
     const float bendSemis = bend * p[COM0 + C_BEND];
     const float mePitch = p[COM0 + C_MEPITCH] * 24.0f;
     const int ringSrc = (int) std::lround (p[COM0 + C_RINGSRC]);
@@ -506,7 +512,7 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
     const float cutOff = analog * (0.10f * v.offC), cutDrift = analog * 0.06f;
     const float ampVar = 1.0f + analog * 0.07f * v.offA;
     const float driftCoef = 1.0f - std::exp (-2.0f * kPi * 1.1f / fsr);
-    const float drive = p[MIX0 + MX_DRIVE];
+    const float drive = std::min (1.0f, p[MIX0 + MX_DRIVE] + (mwDest == MW_DRIVE ? mwv : 0.0f));
     const float dG = 1.0f + drive * 3.0f, dBias = 0.12f * drive;
     const float dNorm = 1.0f / (dG * 0.5f * (1.0f - dBias * dBias * 0.6f)), dB0 = softTanh (dBias);
 
@@ -591,7 +597,7 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
             float syncJump = 0.0f, syncT = 2.0f;
             bool didSync = false;
 
-            float angle = p[oscP (k, O_ANGLE)] + lv[2] * lfo3Ang + (medest == 1 ? egM * meamt * 0.5f : 0.0f)
+            float angle = p[oscP (k, O_ANGLE)] + mwAng + lv[2] * lfo3Ang + (medest == 1 ? egM * meamt * 0.5f : 0.0f)
                           + (l4dest == 6 ? lv[3] * l4amt * 0.5f : 0.0f);
             float pw = p[oscP (k, O_PW)] + lv[2] * lfo3Pw + (medest == 2 ? egM * meamt * 0.5f : 0.0f)
                        + (l4dest == 5 ? lv[3] * l4amt * 0.5f : 0.0f);
@@ -685,14 +691,14 @@ void Synth::renderVoice (Voice& v, float* L, float* R, int n, const float (*gl)[
         {
             const float l2 = lv[1];
             const float l4c = l4dest == 1 ? lv[3] * l4amt : 0.0f;
-            const float resMod = (l4dest == 2 ? lv[3] * l4amt * 0.5f : 0.0f) + (medest == 4 ? egM * meamt * 0.5f : 0.0f);
+            const float resMod = (l4dest == 2 ? lv[3] * l4amt * 0.5f : 0.0f) + (medest == 4 ? egM * meamt * 0.5f : 0.0f) + mwRes;
             const float keyT = (notePitch - 60.0f) * (1.0f / 12.0f) + cutOff + cutDrift * v.drift[3];
             const float fmS = v.out[(int) std::lround (p[FIL0 + F_SVF_FMSRC])];
             const float fmL = v.out[(int) std::lround (p[FIL0 + F_LAD_FMSRC])];
             const float octS = p[FIL0 + F_SVF_KEY] * keyT + 7.0f * p[FIL0 + F_SVF_EG] * egF + 3.0f * p[FIL0 + F_SVF_LFO] * l2
-                               + 5.0f * p[FIL0 + F_SVF_FM] * fmS + 3.0f * l4c;
+                               + 5.0f * p[FIL0 + F_SVF_FM] * fmS + 3.0f * l4c + mwCut;
             const float octL = p[FIL0 + F_LAD_KEY] * keyT + 7.0f * p[FIL0 + F_LAD_EG] * egF + 3.0f * p[FIL0 + F_LAD_LFO] * l2
-                               + 5.0f * p[FIL0 + F_LAD_FM] * fmL + 3.0f * l4c;
+                               + 5.0f * p[FIL0 + F_LAD_FM] * fmL + 3.0f * l4c + mwCut;
             const float maxF = std::min (20000.0f, 0.46f * fsr);
             const float baseS = 4.32193f + 9.96578f * p[FIL0 + F_SVF_CUT] + octS;
             const float baseL = 4.32193f + 9.96578f * p[FIL0 + F_LAD_CUT] + octL;

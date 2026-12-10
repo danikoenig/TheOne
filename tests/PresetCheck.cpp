@@ -15,6 +15,40 @@ int main (int argc, char** argv)
 {
     ScopedJuceInitialiser_GUI init;
     const double sr = 48000.0; const int blk = 512;
+    if (argc > 1 && String (argv[1]) == "mw")
+    {   // Mod-Wheel-Ziele: jedes Ziel mit Rad-Fahrt, Ende-RMS und Peak vergleichen
+        auto run = [&] (int prg, int dest, bool wheel, const char* wav)
+        {
+            TheOneProcessor p; PH ph; p.setPlayHead (&ph);
+            p.setPlayConfigDetails (0, 2, sr, blk); p.prepareToPlay (sr, blk); p.setCurrentProgram (prg);
+            if (dest >= 0) { auto* d = p.apvts.getParameter ("c_mwdest"); d->setValueNotifyingHost (d->convertTo0to1 ((float) dest)); }
+            std::printf ("  [%s mwdest %.0f amt %.2f fx1 %.0f mix %.2f]\n", p.getProgramName (prg).toRawUTF8(), p.apvts.getRawParameterValue ("c_mwdest")->load(), p.apvts.getRawParameterValue ("c_mwamt")->load(), p.apvts.getRawParameterValue ("fx1_type")->load(), p.apvts.getRawParameterValue ("fx1_mix")->load());
+            const int total = (int) (sr * 4.0); AudioBuffer<float> out (2, total); out.clear();
+            double tail = 0, body = 0; float peak = 0; bool bad = false;
+            for (int pos = 0; pos < total; pos += blk)
+            {
+                const int n = std::min (blk, total - pos); AudioBuffer<float> b (2, n); b.clear(); MidiBuffer m;
+                if (pos == 0) for (int k : { 57, 60, 64 }) m.addEvent (MidiMessage::noteOn (1, k, (uint8) 100), 0);
+                const double t = pos / sr;
+                const int cc = wheel ? (t > 0.02 && t < 0.4 ? 127 : 0) : 0;
+                m.addEvent (MidiMessage::controllerEvent (1, 1, cc), 0);
+                if (t >= 1.0 && t < 1.0 + blk / sr) for (int k : { 57, 60, 64 }) m.addEvent (MidiMessage::noteOff (1, k), 0);
+                p.processBlock (b, m);
+                for (int c = 0; c < 2; ++c) { out.copyFrom (c, pos, b, c, 0, n);
+                    for (int i = 0; i < n; ++i) { const float v = b.getSample (c, i); if (! std::isfinite (v)) bad = true;
+                        peak = std::max (peak, std::abs (v)); if (t > 1.6) tail += v * v; else if (t > 0.02) body += v * v; } }
+            }
+            if (wav != nullptr) { File f (String ("/tmp/") + wav); f.deleteFile(); WavAudioFormat w;
+                std::unique_ptr<AudioFormatWriter> wr (w.createWriterFor (new FileOutputStream (f), sr, 2, 24, {}, 0)); wr->writeFromAudioSampleBuffer (out, 0, total); }
+            std::printf ("prg %2d dest %d wheel %d  body %.4f tail %.5f peak %.3f%s\n", prg, dest, (int) wheel, std::sqrt (body / sr), std::sqrt (tail / sr), peak, bad ? " NAN!" : "");
+        };
+        TheOneProcessor q; int dub = 0, init = 0;
+        for (int i = 0; i < q.getNumPrograms(); ++i) if (q.getProgramName (i) == "Pluck - Dub Echo") dub = i;
+        std::printf ("Init default target: %.0f\n", q.apvts.getRawParameterValue ("c_mwdest")->load());
+        for (int d = 0; d <= 5; ++d) run (init, d, true, nullptr);
+        run (dub, 0, false, "mw_dub_off.wav"); run (dub, -1, false, "mw_dub_nowheel.wav"); run (dub, -1, true, "mw_dub_throw.wav");
+        return 0;
+    }
     const File wavDir = argc > 1 ? File (String (argv[1])) : File();
     {   // alle Parameter-IDs der Werks-Presets pruefen
         TheOneProcessor chk; int bad = 0;

@@ -122,10 +122,17 @@ class WheelCtl : public juce::Component
 public:
     WheelCtl (const juce::String& label, bool springBack, std::function<void (float)> cb);
     void paint (juce::Graphics&) override;
-    void mouseDown (const juce::MouseEvent& e) override { set (e); }
-    void mouseDrag (const juce::MouseEvent& e) override { set (e); }
-    void mouseUp (const juce::MouseEvent&) override { if (spring) { value = 0.0f; cb (0.0f); repaint(); } }
+    void mouseDown (const juce::MouseEvent& e) override
+    {
+        if (e.mods.isPopupMenu() && onRightClick) { rightClicked = true; onRightClick(); return; }
+        rightClicked = false; set (e);
+    }
+    void mouseDrag (const juce::MouseEvent& e) override { if (! rightClicked) set (e); }
+    void mouseUp (const juce::MouseEvent&) override { if (spring && ! rightClicked) { value = 0.0f; cb (0.0f); repaint(); } }
+    void setLabel (const juce::String& l) { if (l != label) { label = l; repaint(); } }
+    std::function<void()> onRightClick;   // z.B. Ziel-Menue beim Mod-Wheel
 private:
+    bool rightClicked = false;
     void set (const juce::MouseEvent& e);
     juce::String label; bool spring; std::function<void (float)> cb; float value = 0.0f;
 };

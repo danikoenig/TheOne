@@ -21,7 +21,7 @@ inline const std::vector<Prog>& factoryPrograms()
         { "Init", {} },
 
         // ================= PAD =================
-        { "Pad - Warm Unison", {
+        { "Pad - Warm Unison", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 2 }, { "osc2_oct", 2 }, { "osc3_oct", 3 },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc3_wave", 0 },
             { "osc2_beat", 0.35f }, { "osc3_beat", -0.3f }, { "osc3_angle", 0.0f },
@@ -31,7 +31,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "feg_att", 0.72f }, { "feg_dec", 0.8f }, { "feg_sus", 0.45f }, { "feg_rel", 0.8f },
             { "v_poly", 16 }, { "v_unison", 1 }, { "v_ucount", 3 }, { "v_detune", 0.3f }, { "v_spread", 0.8f },
             { "fx1_type", 9 }, { "fx1_mix", 0.5f }, { "fx2_type", 2 }, { "fx2_mix", 0.25f } }, 0.71f },
-        { "Pad - Analog Strings", {
+        { "Pad - Analog Strings", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.6f }, { "osc1_beat", -0.4f },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.5f },
             { "lad_cut", 0.66f }, { "lad_res", 0.05f }, { "lad_eg", 0.12f }, { "lad_slope", 1 },
@@ -41,7 +41,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "v_spread", 0.9f },
             { "fx1_type", 9 }, { "fx1_mix", 0.7f }, { "fx1_p2", 0.6f },
             { "fx2_type", 6 }, { "fx2_mix", 0.18f }, { "fx2_p1", 0.7f }, { "fx2_p2", 0.5f } }, 1.20f },
-        { "Pad - Glass", {
+        { "Pad - Glass", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc2_wave", 0 }, { "osc2_oct", 3 }, { "osc2_beat", 0.25f },
             { "osc3_wave", 0 }, { "osc3_oct", 4 }, { "osc3_freq", 7.0f },
             { "mix_lvl0", 0.6f }, { "mix_lvl1", 0.4f }, { "mix_lvl2", 0.18f },
@@ -50,7 +50,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.6f }, { "aeg_dec", 0.75f }, { "aeg_sus", 0.75f }, { "aeg_rel", 0.8f },
             { "fx1_type", 8 }, { "fx1_mix", 0.45f },
             { "fx2_type", 5 }, { "fx2_mix", 0.3f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D }, { "fx2_p2", 0.55f }, { "fx2_p3", 0.4f } }, 1.23f },
-        { "Pad - Dark Drift", {
+        { "Pad - Dark Drift", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.8f }, { "osc3_wave", 0 }, { "osc3_mix", 1 }, { "osc3_pw", 0.3f },
             { "mix_lvl0", 0.45f }, { "mix_lvl1", 0.45f }, { "mix_lvl2", 0.3f }, { "mix_lvl4", 0.05f },
             { "lad_cut", 0.42f }, { "lad_res", 0.35f }, { "lad_eg", 0.15f }, { "lad_lfo", 0.25f },
@@ -60,7 +60,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "v_unison", 1 }, { "v_ucount", 2 }, { "v_detune", 0.4f }, { "v_spread", 1.0f },
             { "fx1_type", 7 }, { "fx1_mix", 0.4f },
             { "fx2_type", 5 }, { "fx2_mix", 0.35f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D }, { "fx2_p2", 0.65f }, { "fx2_p3", 0.3f } }, 0.64f },
-        { "Pad - Choir", {
+        { "Pad - Choir", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.5f }, { "osc3_wave", 0 }, { "osc3_oct", 3 },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.5f }, { "mix_lvl2", 0.3f }, { "mix_lvl4", 0.04f },
             { "mix_svf0", 1 }, { "mix_svf1", 1 }, { "mix_svf2", 1 }, { "mix_svf4", 1 },
@@ -71,7 +71,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "c_lfo1", 0.03f }, { "lfo1_rate", 0.76f }, { "lfo1_fade", 0.7f },
             { "fx1_type", 9 }, { "fx1_mix", 0.6f },
             { "fx2_type", 6 }, { "fx2_mix", 0.25f }, { "fx2_p1", 0.75f }, { "fx2_p2", 0.6f } }, 2.39f },
-        { "Pad - Slow Sweep", {
+        { "Pad - Slow Sweep", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.3f }, { "osc2_oct", 1 },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.45f }, { "mix_lvl5", 0.3f },
             { "lad_cut", 0.25f }, { "lad_res", 0.45f }, { "lad_eg", 0.62f },
@@ -81,7 +81,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "fx1_type", 11 }, { "fx1_mix", 0.35f }, { "fx1_p1", 0.15f },
             { "fx2_type", 2 }, { "fx2_mix", 0.3f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D }, { "fx2_p2", 0.55f } }, 0.67f },
         // ================= BASS =================
-        { "Bass - Sub", {
+        { "Bass - Sub", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 2 }, { "osc2_oct", 2 }, { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.5f },
             { "osc2_beat", 0.15f }, { "osc1_reset", 1 }, { "osc2_reset", 1 },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.4f }, { "mix_lvl5", 0.6f }, { "sub_oct", 0 }, { "sub_wave", 0 },
@@ -89,7 +89,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "feg_att", 0.0f }, { "feg_dec", 0.5f }, { "feg_sus", 0.08f }, { "feg_rel", 0.35f }, { "feg_vel", 0.4f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.6f }, { "aeg_sus", 0.8f }, { "aeg_rel", 0.3f },
             { "v_mono", 1 }, { "v_glideon", 0 }, { "v_multi", 1 } }, 1.43f },
-        { "Bass - Classic Ladder", {
+        { "Bass - Classic Ladder", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc2_oct", 1 }, { "osc3_oct", 2 },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", -0.25f }, { "osc3_wave", 0 }, { "osc3_mix", 1 },
             { "osc1_reset", 1 }, { "osc2_reset", 1 }, { "osc3_reset", 1 },
@@ -98,7 +98,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "feg_att", 0.0f }, { "feg_dec", 0.56f }, { "feg_sus", 0.12f }, { "feg_rel", 0.4f }, { "feg_vel", 0.35f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.62f }, { "aeg_sus", 0.75f }, { "aeg_rel", 0.35f },
             { "v_mono", 1 }, { "v_glideon", 1 }, { "v_glide", 0.12f } }, 1.46f },
-        { "Bass - Acid", {
+        { "Bass - Acid", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc1_wave", 1 }, { "osc1_reset", 1 }, { "mix_lvl0", 0.75f },
             { "osc2_oct", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.08f }, { "osc2_reset", 1 }, { "mix_lvl1", 0.6f }, { "mix_lvl5", 0.4f }, { "sub_oct", 0 },
             { "lad_cut", 0.42f }, { "lad_res", 0.55f }, { "lad_eg", 0.6f }, { "lad_key", 0.5f },
@@ -106,7 +106,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.0f }, { "aeg_dec", 0.6f }, { "aeg_sus", 0.7f }, { "aeg_rel", 0.2f },
             { "v_mono", 1 }, { "v_glideon", 1 }, { "v_glide", 0.15f }, { "v_multi", 0 },
             { "fx1_type", 4 }, { "fx1_mix", 0.18f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.4f } }, 1.33f },
-        { "Bass - Rubber", {
+        { "Bass - Rubber", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc1_wave", 0 }, { "osc2_oct", 2 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.25f },
             { "osc1_reset", 1 }, { "osc2_reset", 1 },
             { "mix_lvl0", 0.8f }, { "mix_lvl1", 0.45f }, { "osc3_oct", 1 }, { "osc3_wave", 0 }, { "osc3_reset", 1 }, { "mix_lvl2", 0.6f },
@@ -115,7 +115,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.0f }, { "aeg_dec", 0.66f }, { "aeg_sus", 0.7f }, { "aeg_rel", 0.36f },
             { "c_mepitch", 0.12f }, { "meg_att", 0.0f }, { "meg_dec", 0.38f }, { "meg_sus", 0.0f },
             { "v_mono", 1 } }, 1.25f },
-        { "Bass - Reese", {
+        { "Bass - Reese", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc2_oct", 1 }, { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 1.2f },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.55f }, { "mix_lvl5", 0.4f },
             { "lad_cut", 0.45f }, { "lad_res", 0.15f }, { "lad_eg", 0.1f },
@@ -123,7 +123,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.2f }, { "aeg_sus", 1.0f }, { "aeg_rel", 0.4f },
             { "v_mono", 1 }, { "v_glideon", 1 }, { "v_glide", 0.2f }, { "v_spread", 0.4f },
             { "fx1_type", 7 }, { "fx1_mix", 0.2f } }, 1.13f },
-        { "Bass - Sync Growl", {
+        { "Bass - Sync Growl", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc2_oct", 2 }, { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_sync", 1 }, { "osc2_freq", 5.0f },
             { "mix_lvl0", 0.4f }, { "mix_lvl1", 0.6f }, { "mix_lvl5", 0.35f },
             { "c_mepitch", 0.35f }, { "meg_att", 0.0f }, { "meg_dec", 0.6f }, { "meg_sus", 0.0f },
@@ -131,14 +131,14 @@ inline const std::vector<Prog>& factoryPrograms()
             { "feg_dec", 0.58f }, { "feg_sus", 0.2f },
             { "aeg_att", 0.0f }, { "aeg_sus", 0.85f }, { "aeg_rel", 0.3f },
             { "v_mono", 1 } }, 1.20f },
-        { "Bass - Wobble", {
+        { "Bass - Wobble", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc2_oct", 1 }, { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_beat", 0.3f },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.5f }, { "mix_lvl5", 0.45f },
             { "lad_cut", 0.3f }, { "lad_res", 0.5f }, { "lad_eg", 0.0f }, { "lad_lfo", 0.6f },
             { "lfo2_sync", 1 }, { "lfo2_rate", L1_8 }, { "lfo2_timing", 2 }, { "lfo2_reset", 1 }, { "lfo2_pol", 0 },
             { "aeg_att", 0.0f }, { "aeg_sus", 1.0f }, { "aeg_rel", 0.3f },
             { "v_mono", 1 }, { "v_glideon", 1 }, { "v_glide", 0.1f } }, 0.79f },
-        { "Bass - Pluck", {
+        { "Bass - Pluck", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 2 }, { "osc1_wave", 1 }, { "osc2_oct", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 },
             { "osc1_reset", 1 }, { "osc2_reset", 1 },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.5f }, { "mix_lvl5", 0.4f }, { "sub_oct", 0 },
@@ -147,7 +147,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.0f }, { "aeg_dec", 0.7f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.45f },
             { "v_mono", 1 } }, 1.80f },
         // ================= LEAD =================
-        { "Lead - Mono Saw", {
+        { "Lead - Mono Saw", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_oct", 2 }, { "osc2_oct", 2 }, { "osc1_wave", 1 }, { "osc2_wave", 1 },
             { "osc2_beat", 0.2f }, { "mix_lvl0", 0.7f }, { "mix_lvl1", 0.5f },
             { "lad_cut", 0.68f }, { "lad_res", 0.3f }, { "lad_eg", 0.4f },
@@ -155,7 +155,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "feg_dec", 0.55f }, { "feg_sus", 0.3f },
             { "v_mono", 1 }, { "c_moddepth", 1.5f },
             { "fx1_type", 3 }, { "fx1_mix", 0.25f }, { "fx2_type", 7 }, { "fx2_mix", 0.3f } }, 1.43f },
-        { "Lead - Fat Three", {
+        { "Lead - Fat Three", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc3_wave", 1 }, { "osc2_beat", 0.5f }, { "osc3_beat", -0.4f }, { "osc3_oct", 1 },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.5f }, { "mix_lvl2", 0.4f },
             { "lad_cut", 0.55f }, { "lad_res", 0.25f }, { "lad_eg", 0.35f },
@@ -163,7 +163,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.1f }, { "aeg_sus", 0.9f }, { "aeg_rel", 0.45f },
             { "v_mono", 1 }, { "v_multi", 0 }, { "c_moddepth", 1.0f },
             { "fx1_type", 5 }, { "fx1_mix", 0.22f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.4f } } },
-        { "Lead - Sync Scream", {
+        { "Lead - Sync Scream", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_sync", 1 }, { "osc2_freq", 4.0f },
             { "mix_lvl0", 0.3f }, { "mix_lvl1", 0.7f },
             { "c_mepitch", 0.4f }, { "meg_att", 0.0f }, { "meg_dec", 0.72f }, { "meg_sus", 0.15f },
@@ -171,7 +171,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.0f }, { "aeg_sus", 0.9f }, { "aeg_rel", 0.4f },
             { "v_mono", 1 }, { "c_moddepth", 1.0f },
             { "fx1_type", 3 }, { "fx1_mix", 0.22f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.45f } } },
-        { "Lead - Square Solo", {
+        { "Lead - Square Solo", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 0 }, { "osc1_mix", 1 }, { "osc1_pw", 0.5f }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.35f }, { "osc2_beat", 0.3f },
             { "mix_lvl0", 0.6f }, { "mix_lvl1", 0.4f },
             { "lad_cut", 0.6f }, { "lad_res", 0.15f }, { "lad_eg", 0.25f },
@@ -179,14 +179,14 @@ inline const std::vector<Prog>& factoryPrograms()
             { "c_lfo1", 0.05f }, { "lfo1_rate", 0.8f }, { "lfo1_delay", 0.72f }, { "lfo1_fade", 0.72f },
             { "v_mono", 1 },
             { "fx1_type", 2 }, { "fx1_mix", 0.2f }, { "fx1_sync", 1 }, { "fx1_p1", S1_4D }, { "fx1_p2", 0.35f } }, 0.60f },
-        { "Lead - Whistle", {
+        { "Lead - Whistle", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 0 }, { "osc1_oct", 3 }, { "mix_lvl0", 0.8f }, { "mix_lvl4", 0.03f },
             { "lad_cut", 0.8f }, { "lad_res", 0.0f }, { "lad_eg", 0.0f },
             { "aeg_att", 0.45f }, { "aeg_sus", 0.9f }, { "aeg_rel", 0.55f },
             { "c_lfo1", 0.06f }, { "lfo1_rate", 0.79f }, { "lfo1_delay", 0.7f }, { "lfo1_fade", 0.74f },
             { "v_mono", 1 },
             { "fx1_type", 6 }, { "fx1_mix", 0.3f }, { "fx1_p1", 0.72f }, { "fx1_p2", 0.5f } }, 0.73f },
-        { "Lead - Unison Saw", {
+        { "Lead - Unison Saw", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_oct", 3 }, { "osc2_beat", 0.2f },
             { "mix_lvl0", 0.6f }, { "mix_lvl1", 0.3f },
             { "lad_cut", 0.64f }, { "lad_res", 0.2f }, { "lad_eg", 0.3f },
@@ -195,7 +195,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "v_mono", 1 }, { "v_unison", 1 }, { "v_ucount", 5 }, { "v_detune", 0.35f }, { "v_spread", 0.9f },
             { "fx1_type", 3 }, { "fx1_mix", 0.25f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.45f } }, 0.43f },
         // ================= KEYS =================
-        { "Keys - Poly Synth", {
+        { "Keys - Poly Synth", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.4f }, { "osc2_beat", 0.3f },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.5f },
             { "lad_cut", 0.45f }, { "lad_res", 0.15f }, { "lad_eg", 0.4f },
@@ -203,7 +203,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.0f }, { "aeg_dec", 0.75f }, { "aeg_sus", 0.55f }, { "aeg_rel", 0.6f },
             { "fx1_type", 7 }, { "fx1_mix", 0.35f },
             { "fx2_type", 2 }, { "fx2_mix", 0.18f }, { "fx2_sync", 1 }, { "fx2_p1", S1_8D }, { "fx2_p2", 0.35f } } },
-        { "Keys - Electric", {
+        { "Keys - Electric", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 0 }, { "osc2_wave", 0 }, { "osc2_oct", 4 }, { "osc2_beat", 0.2f },
             { "mix_lvl0", 0.8f }, { "mix_lvl1", 0.0f },
             { "c_fm", 0.35f }, { "c_fmroute", 0 },
@@ -213,7 +213,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.0f }, { "aeg_dec", 0.82f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.6f }, { "aeg_vel", 0.7f },
             { "x_l4dest", 4 }, { "x_l4amt", 0.5f }, { "lfo4_rate", 0.75f },
             { "fx1_type", 11 }, { "fx1_mix", 0.3f }, { "fx1_p1", 0.25f } }, 1.2f },
-        { "Keys - Clavi", {
+        { "Keys - Clavi", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc1_mix", 1 }, { "osc1_pw", 0.15f }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.3f }, { "osc2_oct", 3 },
             { "mix_lvl0", 0.6f }, { "mix_lvl1", 0.3f },
             { "mix_svf0", 1 }, { "mix_svf1", 1 }, { "svf_mode", 2 }, { "svf_cut", 0.4f }, { "svf_res", 0.2f },
@@ -222,14 +222,14 @@ inline const std::vector<Prog>& factoryPrograms()
             { "feg_att", 0.0f }, { "feg_dec", 0.5f }, { "feg_sus", 0.1f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.68f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.35f }, { "aeg_vel", 0.6f },
             { "fx1_type", 11 }, { "fx1_mix", 0.25f }, { "fx1_p1", 0.35f } }, 1.66f },
-        { "Keys - Organ", {
+        { "Keys - Organ", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 0 }, { "osc1_oct", 1 }, { "osc2_wave", 0 }, { "osc2_oct", 2 }, { "osc3_wave", 0 }, { "osc3_oct", 3 },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.55f }, { "mix_lvl2", 0.35f },
             { "lad_cut", 0.75f }, { "lad_res", 0.0f }, { "lad_eg", 0.0f },
             { "aeg_att", 0.08f }, { "aeg_sus", 1.0f }, { "aeg_rel", 0.3f },
             { "fx1_type", 8 }, { "fx1_mix", 0.5f }, { "fx1_p1", 0.6f }, { "fx1_p2", 0.6f } }, 0.80f },
         // ================= BRASS =================
-        { "Brass - Poly Brass", {
+        { "Brass - Poly Brass", { { "c_mwdest", 2 }, { "c_mwamt", 0.40f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.4f },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.55f },
             { "lad_cut", 0.38f }, { "lad_res", 0.1f }, { "lad_eg", 0.5f },
@@ -238,14 +238,14 @@ inline const std::vector<Prog>& factoryPrograms()
             { "v_spread", 0.7f },
             { "fx1_type", 7 }, { "fx1_mix", 0.3f },
             { "fx2_type", 2 }, { "fx2_mix", 0.15f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D } }, 0.95f },
-        { "Brass - Stab", {
+        { "Brass - Stab", { { "c_mwdest", 2 }, { "c_mwamt", 0.40f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.6f }, { "osc3_wave", 1 }, { "osc3_oct", 1 },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.5f }, { "mix_lvl2", 0.35f },
             { "lad_cut", 0.35f }, { "lad_res", 0.15f }, { "lad_eg", 0.55f },
             { "feg_att", 0.32f }, { "feg_dec", 0.56f }, { "feg_sus", 0.15f }, { "feg_rel", 0.4f },
             { "aeg_att", 0.15f }, { "aeg_dec", 0.6f }, { "aeg_sus", 0.4f }, { "aeg_rel", 0.42f },
             { "fx1_type", 3 }, { "fx1_mix", 0.2f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.35f } }, 2.00f },
-        { "Brass - Soft Horns", {
+        { "Brass - Soft Horns", { { "c_mwdest", 2 }, { "c_mwamt", 0.40f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.45f }, { "osc2_beat", 0.25f },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.45f },
             { "lad_cut", 0.4f }, { "lad_res", 0.05f }, { "lad_eg", 0.35f }, { "lad_slope", 2 },
@@ -254,14 +254,14 @@ inline const std::vector<Prog>& factoryPrograms()
             { "c_lfo1", 0.03f }, { "lfo1_rate", 0.76f }, { "lfo1_delay", 0.72f }, { "lfo1_fade", 0.75f },
             { "fx1_type", 9 }, { "fx1_mix", 0.4f } }, 0.82f },
         // ================= PLUCK =================
-        { "Pluck - Poly", {
+        { "Pluck - Poly", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_mix", 0.6f }, { "osc2_pw", 0.3f }, { "osc2_beat", 0.25f },
             { "mix_lvl0", 0.6f }, { "mix_lvl1", 0.45f },
             { "lad_cut", 0.34f }, { "lad_res", 0.2f }, { "lad_eg", 0.6f },
             { "feg_att", 0.0f }, { "feg_dec", 0.5f }, { "feg_sus", 0.0f }, { "feg_rel", 0.5f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.66f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.5f },
             { "fx1_type", 3 }, { "fx1_mix", 0.22f }, { "fx2_type", 7 }, { "fx2_mix", 0.25f } }, 1.60f },
-        { "Pluck - Bell", {
+        { "Pluck - Bell", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc2_wave", 0 }, { "osc2_oct", 3 }, { "osc2_freq", 7.0f }, { "osc2_track", 1.0f },
             { "mix_lvl0", 0.8f }, { "mix_lvl1", 0.0f }, { "mix_lvl3", 0.25f },
             { "c_fm", 0.45f }, { "c_fmroute", 0 },
@@ -270,14 +270,14 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.0f }, { "aeg_dec", 0.85f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.8f },
             { "fx1_type", 2 }, { "fx1_mix", 0.25f }, { "fx1_sync", 1 }, { "fx1_p1", S1_4D }, { "fx1_p2", 0.45f },
             { "fx2_type", 9 }, { "fx2_mix", 0.35f } }, 0.62f },
-        { "Pluck - Marimba", {
+        { "Pluck - Marimba", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc2_wave", 0 }, { "osc2_oct", 4 },
             { "mix_lvl0", 0.8f }, { "mix_lvl1", 0.15f },
             { "lad_cut", 0.4f }, { "lad_res", 0.25f }, { "lad_eg", 0.45f },
             { "feg_att", 0.0f }, { "feg_dec", 0.4f }, { "feg_sus", 0.0f }, { "feg_rel", 0.4f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.68f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.55f }, { "aeg_vel", 0.6f },
             { "fx1_type", 6 }, { "fx1_mix", 0.18f }, { "fx1_p1", 0.6f }, { "fx1_p2", 0.3f } }, 1.25f },
-        { "Pluck - Dub Echo", {
+        { "Pluck - Dub Echo", { { "c_mwdest", 6 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_beat", 0.2f },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.45f },
             { "lad_cut", 0.36f }, { "lad_res", 0.35f }, { "lad_eg", 0.5f },
@@ -286,7 +286,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "fx1_type", 15 }, { "fx1_mix", 0.45f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.5f }, { "fx1_p3", 0.5f }, { "fx1_p4", 0.5f }, { "fx1_p5", 0.5f },
             { "fx2_type", 12 }, { "fx2_mix", 0.25f }, { "fx2_p1", 0.15f } }, 1.80f },
         // ================= CHORD =================
-        { "Chord - Dub House Stab", {
+        { "Chord - Dub House Stab", { { "c_mwdest", 6 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.4f }, { "osc2_beat", 0.3f },
             { "mix_lvl0", 0.4f }, { "mix_lvl1", 0.35f },
             { "lad_cut", 0.42f }, { "lad_res", 0.25f }, { "lad_eg", 0.4f },
@@ -295,7 +295,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "v_chord", 1 }, { "v_ctype", 4 }, { "v_cvoice", 1 },
             { "fx1_type", 15 }, { "fx1_mix", 0.4f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.5f }, { "fx1_p3", 0.5f }, { "fx1_p4", 0.5f }, { "fx1_p5", 0.5f },
             { "fx2_type", 7 }, { "fx2_mix", 0.3f } }, 2.20f },
-        { "Chord - Deep House", {
+        { "Chord - Deep House", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_beat", 0.25f },
             { "mix_lvl0", 0.4f }, { "mix_lvl1", 0.4f },
             { "lad_cut", 0.4f }, { "lad_res", 0.1f }, { "lad_eg", 0.3f },
@@ -304,7 +304,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "v_chord", 1 }, { "v_ctype", 10 }, { "v_cvoice", 2 },
             { "fx1_type", 8 }, { "fx1_mix", 0.45f },
             { "fx2_type", 2 }, { "fx2_mix", 0.22f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D }, { "fx2_p2", 0.45f } }, 1.66f },
-        { "Chord - Rave Stab", {
+        { "Chord - Rave Stab", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.7f },
             { "mix_lvl0", 0.4f }, { "mix_lvl1", 0.4f },
             { "lad_cut", 0.6f }, { "lad_res", 0.2f }, { "lad_eg", 0.3f },
@@ -313,7 +313,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "v_chord", 1 }, { "v_ctype", 2 }, { "v_cbass", 1 }, { "v_spread", 0.9f },
             { "fx1_type", 7 }, { "fx1_mix", 0.35f },
             { "fx2_type", 3 }, { "fx2_mix", 0.2f }, { "fx2_sync", 1 }, { "fx2_p1", S1_8D }, { "fx2_p2", 0.4f } }, 2.50f },
-        { "Chord - Sus Pad", {
+        { "Chord - Sus Pad", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_oct", 3 }, { "osc2_beat", 0.2f },
             { "mix_lvl0", 0.4f }, { "mix_lvl1", 0.3f },
             { "lad_cut", 0.48f }, { "lad_res", 0.15f }, { "lad_eg", 0.2f },
@@ -323,7 +323,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "fx1_type", 9 }, { "fx1_mix", 0.5f },
             { "fx2_type", 5 }, { "fx2_mix", 0.3f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D }, { "fx2_p2", 0.55f }, { "fx2_p3", 0.35f } }, 2.37f },
         // ================= SEQ =================
-        { "Seq - Acid Line", {
+        { "Seq - Acid Line", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc1_wave", 1 }, { "osc1_reset", 1 }, { "mix_lvl0", 0.75f }, { "mix_lvl5", 0.4f }, { "osc2_oct", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.08f }, { "osc2_reset", 1 }, { "mix_lvl1", 0.6f }, { "sub_oct", 0 },
             { "lad_cut", 0.3f }, { "lad_res", 0.6f }, { "lad_eg", 0.55f },
             { "feg_att", 0.0f }, { "feg_dec", 0.4f }, { "feg_sus", 0.05f }, { "feg_vel", 0.6f },
@@ -334,7 +334,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "seq_sl3", 1 }, { "seq_sl7", 1 }, { "seq_sl11", 1 }, { "seq_sl15", 1 },
             { "seq_o6", 1 }, { "seq_m4", 1 }, { "seq_m10", 1 },
             { "fx1_type", 3 }, { "fx1_mix", 0.25f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.45f } }, 1.33f },
-        { "Seq - Berlin School", {
+        { "Seq - Berlin School", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.3f }, { "osc2_beat", 0.2f },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.45f },
             { "lad_cut", 0.35f }, { "lad_res", 0.45f }, { "lad_eg", 0.45f },
@@ -347,7 +347,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "seq_ac1", 1 }, { "seq_ac9", 1 },
             { "fx1_type", 2 }, { "fx1_mix", 0.3f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.55f },
             { "fx2_type", 11 }, { "fx2_mix", 0.25f }, { "fx2_p1", 0.1f } }, 2.00f },
-        { "Seq - Techno Pulse", {
+        { "Seq - Techno Pulse", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc1_wave", 0 }, { "osc1_mix", 1 }, { "osc1_pw", 0.3f }, { "osc1_reset", 1 },
             { "mix_lvl0", 0.75f }, { "mix_lvl4", 0.05f }, { "osc2_oct", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.15f }, { "osc2_reset", 1 }, { "mix_lvl1", 0.55f },
             { "lad_cut", 0.46f }, { "lad_res", 0.55f }, { "lad_eg", 0.4f },
@@ -359,7 +359,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "seq_ac1", 1 }, { "seq_ac4", 1 }, { "seq_ac7", 1 }, { "seq_ac13", 1 },
             { "seq_rnda", 1 }, { "seq_rnd", 0.3f },
             { "fx1_type", 4 }, { "fx1_mix", 0.25f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.5f } }, 1.33f },
-        { "Seq - Random Bleeps", {
+        { "Seq - Random Bleeps", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc1_oct", 3 }, { "osc2_wave", 0 }, { "osc2_oct", 3 }, { "osc2_freq", 7.0f },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.35f }, { "mix_lvl3", 0.45f },
             { "lad_cut", 0.62f }, { "lad_res", 0.3f }, { "lad_eg", 0.3f },
@@ -371,7 +371,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "fx1_type", 3 }, { "fx1_mix", 0.35f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.55f },
             { "fx2_type", 9 }, { "fx2_mix", 0.3f } }, 2.00f },
         // ================= FX =================
-        { "FX - Wind", {
+        { "FX - Wind", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "mix_lvl0", 0.0f }, { "mix_lvl4", 0.7f }, { "n_pair", 0 }, { "n_mix", 0.6f },
             { "mix_svf4", 1 }, { "mix_lad4", 0 },
             { "svf_mode", 1 }, { "svf_cut", 0.55f }, { "svf_res", 0.65f }, { "svf_key", 0.8f }, { "svf_lfo", 0.35f },
@@ -379,21 +379,21 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.75f }, { "aeg_sus", 1.0f }, { "aeg_rel", 0.8f },
             { "fx1_type", 12 }, { "fx1_mix", 0.4f }, { "fx1_p1", 0.1f },
             { "fx2_type", 5 }, { "fx2_mix", 0.3f }, { "fx2_p2", 0.6f } }, 1.43f },
-        { "FX - Ring Bells", {
+        { "FX - Ring Bells", { { "c_mwdest", 5 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 0 }, { "osc1_oct", 3 }, { "osc2_wave", 0 }, { "osc2_oct", 3 }, { "osc2_freq", 5.3f },
             { "mix_lvl0", 0.0f }, { "mix_lvl3", 0.8f },
             { "lad_cut", 0.8f }, { "lad_res", 0.0f }, { "lad_eg", 0.0f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.84f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.8f },
             { "fx1_type", 2 }, { "fx1_mix", 0.3f }, { "fx1_sync", 1 }, { "fx1_p1", S1_4D }, { "fx1_p2", 0.5f },
             { "fx2_type", 9 }, { "fx2_mix", 0.4f } }, 1.20f },
-        { "FX - Laser Zap", {
+        { "FX - Laser Zap", { { "c_mwdest", 5 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 1 }, { "osc1_oct", 3 }, { "osc2_wave", 0 }, { "osc2_oct", 4 },
             { "mix_lvl0", 0.6f }, { "mix_lvl1", 0.3f },
             { "c_mepitch", -1.0f }, { "meg_att", 0.0f }, { "meg_dec", 0.5f }, { "meg_sus", 0.0f },
             { "lad_cut", 0.7f }, { "lad_res", 0.5f }, { "lad_eg", 0.2f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.62f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.45f },
             { "fx1_type", 3 }, { "fx1_mix", 0.35f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.55f } }, 1.66f },
-        { "FX - Crushed Drone", {
+        { "FX - Crushed Drone", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc1_oct", 0 }, { "osc2_wave", 1 }, { "osc2_oct", 1 }, { "osc2_beat", 0.4f }, { "osc3_wave", 0 }, { "osc3_oct", 2 }, { "osc3_freq", 7.0f },
             { "mix_lvl0", 0.45f }, { "mix_lvl1", 0.45f }, { "mix_lvl2", 0.3f },
             { "lad_cut", 0.4f }, { "lad_res", 0.55f }, { "lad_eg", 0.0f }, { "lad_lfo", 0.4f },
@@ -403,7 +403,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "fx2_type", 12 }, { "fx2_mix", 0.4f }, { "fx2_p1", 0.05f },
             { "fx3_type", 5 }, { "fx3_mix", 0.3f }, { "fx3_p2", 0.6f } }, 0.82f },
         // ================= v3.0: weitere Startpunkte (hinten angehaengt, damit alte Nummern bleiben) =================
-        { "Pad - Soft Saw Ensemble", {
+        { "Pad - Soft Saw Ensemble", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.45f }, { "osc2_oct", 3 },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.3f }, { "mix_drive", 0.15f }, { "c_analog", 0.45f },
             { "lad_cut", 0.52f }, { "lad_res", 0.08f }, { "lad_eg", 0.15f }, { "lad_slope", 2 },
@@ -411,14 +411,14 @@ inline const std::vector<Prog>& factoryPrograms()
             { "feg_att", 0.6f }, { "feg_sus", 0.6f },
             { "fx1_type", 9 }, { "fx1_mix", 0.6f },
             { "fx2_type", 5 }, { "fx2_mix", 0.25f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D }, { "fx2_p2", 0.5f } }, 1.57f },
-        { "Pad - Warm PWM", {
+        { "Pad - Warm PWM", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc1_mix", 1 }, { "osc1_pw", 0.5f }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.4f }, { "osc2_beat", 0.3f },
             { "c_lfo3pw", 0.55f }, { "lfo3_rate", 0.55f },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.45f }, { "mix_drive", 0.25f }, { "c_analog", 0.4f },
             { "lad_cut", 0.48f }, { "lad_res", 0.12f }, { "lad_eg", 0.2f },
             { "aeg_att", 0.62f }, { "aeg_sus", 0.95f }, { "aeg_rel", 0.76f },
             { "fx1_type", 7 }, { "fx1_mix", 0.4f }, { "fx2_type", 5 }, { "fx2_mix", 0.22f }, { "fx2_p2", 0.5f } }, 0.82f },
-        { "Pad - Airy Noise", {
+        { "Pad - Airy Noise", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc1_oct", 3 }, { "mix_lvl0", 0.45f }, { "mix_lvl4", 0.8f }, { "n_mix", 0.7f },
             { "mix_svf0", 1 }, { "mix_svf4", 1 }, { "mix_lad0", 0 }, { "mix_lad4", 0 },
             { "svf_mode", 1 }, { "svf_cut", 0.62f }, { "svf_res", 0.5f }, { "svf_key", 0.6f }, { "svf_lfo", 0.15f },
@@ -426,14 +426,14 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.74f }, { "aeg_sus", 1.0f }, { "aeg_rel", 0.82f },
             { "fx1_type", 9 }, { "fx1_mix", 0.5f },
             { "fx2_type", 3 }, { "fx2_mix", 0.3f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D }, { "fx2_p2", 0.55f } }, 2.00f },
-        { "Pad - Brass Pad", {
+        { "Pad - Brass Pad", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.5f }, { "osc3_wave", 1 }, { "osc3_oct", 1 },
             { "mix_lvl0", 0.45f }, { "mix_lvl1", 0.45f }, { "mix_lvl2", 0.25f }, { "mix_drive", 0.3f }, { "c_analog", 0.4f },
             { "lad_cut", 0.36f }, { "lad_res", 0.12f }, { "lad_eg", 0.4f },
             { "feg_att", 0.7f }, { "feg_dec", 0.75f }, { "feg_sus", 0.5f }, { "feg_rel", 0.7f },
             { "aeg_att", 0.6f }, { "aeg_sus", 0.9f }, { "aeg_rel", 0.72f },
             { "fx1_type", 8 }, { "fx1_mix", 0.4f } } },
-        { "Pad - Evolving Sync", {
+        { "Pad - Evolving Sync", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_sync", 1 }, { "osc2_freq", 7.0f },
             { "mix_lvl0", 0.3f }, { "mix_lvl1", 0.45f }, { "c_analog", 0.4f },
             { "x_l4dest", 0 }, { "x_l4amt", 0.0f },
@@ -442,20 +442,20 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.72f }, { "aeg_sus", 0.95f }, { "aeg_rel", 0.8f },
             { "fx1_type", 12 }, { "fx1_mix", 0.3f }, { "fx1_p1", 0.1f },
             { "fx2_type", 5 }, { "fx2_mix", 0.3f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D }, { "fx2_p2", 0.55f } }, 1.15f },
-        { "Pad - Sub Drone", {
+        { "Pad - Sub Drone", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc1_wave", 0 }, { "osc2_oct", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.15f },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.35f }, { "mix_lvl5", 0.5f }, { "mix_drive", 0.35f }, { "c_analog", 0.5f },
             { "lad_cut", 0.32f }, { "lad_res", 0.4f }, { "lad_lfo", 0.2f }, { "lfo2_range", 0 }, { "lfo2_rate", 0.65f },
             { "aeg_att", 0.75f }, { "aeg_sus", 1.0f }, { "aeg_rel", 0.85f },
             { "fx1_type", 6 }, { "fx1_mix", 0.3f }, { "fx1_p2", 0.6f } }, 0.77f },
-        { "Bass - Deep House Sub", {
+        { "Bass - Deep House Sub", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 2 }, { "osc1_wave", 0 }, { "osc1_reset", 1 }, { "mix_lvl0", 0.8f }, { "mix_lvl5", 0.5f }, { "sub_oct", 0 },
             { "mix_drive", 0.25f }, { "c_analog", 0.2f },
             { "lad_cut", 0.38f }, { "lad_res", 0.1f }, { "lad_eg", 0.3f }, { "lad_key", 0.5f },
             { "feg_att", 0.0f }, { "feg_dec", 0.5f }, { "feg_sus", 0.1f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.65f }, { "aeg_sus", 0.7f }, { "aeg_rel", 0.3f },
             { "v_mono", 1 } }, 1.12f },
-        { "Bass - Fat Moog", {
+        { "Bass - Fat Moog", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc2_oct", 1 }, { "osc3_oct", 2 },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.35f }, { "osc3_wave", 1 }, { "osc3_beat", -0.3f },
             { "osc1_reset", 1 }, { "osc2_reset", 1 }, { "osc3_reset", 1 },
@@ -464,7 +464,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "feg_att", 0.0f }, { "feg_dec", 0.6f }, { "feg_sus", 0.2f }, { "feg_vel", 0.4f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.6f }, { "aeg_sus", 0.85f }, { "aeg_rel", 0.32f },
             { "v_mono", 1 }, { "v_multi", 0 } }, 0.98f },
-        { "Bass - Dub Sub", {
+        { "Bass - Dub Sub", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 2 }, { "osc1_wave", 0 }, { "osc2_oct", 2 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.5f },
             { "osc1_reset", 1 }, { "osc2_reset", 1 },
             { "mix_lvl0", 0.7f }, { "mix_lvl1", 0.15f }, { "mix_lvl5", 0.45f }, { "sub_oct", 0 }, { "mix_drive", 0.3f },
@@ -473,7 +473,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.05f }, { "aeg_dec", 0.7f }, { "aeg_sus", 0.6f }, { "aeg_rel", 0.4f },
             { "v_mono", 1 },
             { "fx1_type", 15 }, { "fx1_mix", 0.15f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.4f }, { "fx1_p3", 0.3f } }, 1.43f },
-        { "Bass - FM Growl", {
+        { "Bass - FM Growl", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc1_wave", 0 }, { "osc2_oct", 2 }, { "osc2_wave", 1 },
             { "mix_lvl0", 0.0f }, { "mix_lvl1", 0.7f }, { "mix_lvl5", 0.4f }, { "mix_drive", 0.4f },
             { "c_fm", 0.3f }, { "c_fmroute", 0 }, { "x_medest", 3 }, { "x_meamt", 0.6f },
@@ -481,21 +481,21 @@ inline const std::vector<Prog>& factoryPrograms()
             { "lad_cut", 0.45f }, { "lad_res", 0.3f }, { "lad_eg", 0.3f },
             { "aeg_att", 0.0f }, { "aeg_sus", 0.9f }, { "aeg_rel", 0.3f },
             { "v_mono", 1 } }, 1.12f },
-        { "Bass - Square Punch", {
+        { "Bass - Square Punch", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc1_wave", 0 }, { "osc1_mix", 1 }, { "osc1_pw", 0.5f }, { "osc1_reset", 1 },
             { "mix_lvl0", 0.75f }, { "mix_lvl5", 0.35f }, { "mix_drive", 0.35f },
             { "lad_cut", 0.34f }, { "lad_res", 0.2f }, { "lad_eg", 0.55f },
             { "feg_att", 0.0f }, { "feg_dec", 0.44f }, { "feg_sus", 0.05f }, { "feg_vel", 0.5f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.58f }, { "aeg_sus", 0.5f }, { "aeg_rel", 0.3f },
             { "v_mono", 1 } }, 1.33f },
-        { "Bass - Ladder Wah", {
+        { "Bass - Ladder Wah", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc1_wave", 1 }, { "osc2_oct", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.25f },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.5f }, { "mix_drive", 0.3f },
             { "lad_cut", 0.26f }, { "lad_res", 0.55f }, { "lad_eg", 0.55f },
             { "feg_att", 0.5f }, { "feg_dec", 0.62f }, { "feg_sus", 0.1f }, { "feg_rel", 0.5f },
             { "aeg_att", 0.0f }, { "aeg_sus", 0.85f }, { "aeg_rel", 0.35f },
             { "v_mono", 1 } }, 1.19f },
-        { "Lead - Classic Mono", {
+        { "Lead - Classic Mono", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.5f }, { "osc2_oct", 1 }, { "osc2_beat", 0.2f },
             { "mix_lvl0", 0.6f }, { "mix_lvl1", 0.45f }, { "mix_drive", 0.45f }, { "c_analog", 0.35f },
             { "lad_cut", 0.55f }, { "lad_res", 0.3f }, { "lad_eg", 0.35f },
@@ -504,7 +504,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "c_lfo1", 0.04f }, { "lfo1_rate", 0.8f }, { "lfo1_delay", 0.72f }, { "lfo1_fade", 0.72f },
             { "v_mono", 1 },
             { "fx1_type", 4 }, { "fx1_mix", 0.22f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.4f } }, 0.95f },
-        { "Lead - PWM Solo", {
+        { "Lead - PWM Solo", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 0 }, { "osc1_mix", 1 }, { "osc1_pw", 0.45f }, { "c_lfo3pw", 0.45f }, { "lfo3_rate", 0.68f },
             { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.3f }, { "osc2_beat", 0.4f },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.45f }, { "mix_drive", 0.2f },
@@ -512,21 +512,21 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.1f }, { "aeg_sus", 0.9f }, { "aeg_rel", 0.5f },
             { "v_mono", 1 },
             { "fx1_type", 7 }, { "fx1_mix", 0.3f }, { "fx2_type", 3 }, { "fx2_mix", 0.2f }, { "fx2_sync", 1 }, { "fx2_p1", S1_8D } }, 0.75f },
-        { "Lead - Ring Lead", {
+        { "Lead - Ring Lead", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_freq", 7.0f },
             { "mix_lvl0", 0.45f }, { "mix_lvl1", 0.0f }, { "mix_lvl3", 0.45f }, { "mix_drive", 0.25f },
             { "lad_cut", 0.6f }, { "lad_res", 0.25f }, { "lad_eg", 0.3f },
             { "aeg_att", 0.05f }, { "aeg_sus", 0.85f }, { "aeg_rel", 0.45f },
             { "v_mono", 1 },
             { "fx1_type", 3 }, { "fx1_mix", 0.25f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.45f } }, 1.50f },
-        { "Lead - Soft Sine", {
+        { "Lead - Soft Sine", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 0 }, { "osc1_oct", 3 }, { "mix_lvl0", 0.8f }, { "c_analog", 0.4f },
             { "lad_cut", 0.78f }, { "lad_res", 0.0f }, { "lad_eg", 0.0f }, { "lad_slope", 3 },
             { "aeg_att", 0.35f }, { "aeg_sus", 0.9f }, { "aeg_rel", 0.6f },
             { "c_lfo1", 0.05f }, { "lfo1_rate", 0.79f }, { "lfo1_delay", 0.7f }, { "lfo1_fade", 0.74f },
             { "v_mono", 1 },
             { "fx1_type", 9 }, { "fx1_mix", 0.3f }, { "fx2_type", 5 }, { "fx2_mix", 0.3f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D }, { "fx2_p2", 0.5f } }, 1.25f },
-        { "Lead - Hard Sync Brass", {
+        { "Lead - Hard Sync Brass", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_sync", 1 }, { "osc2_freq", 3.0f },
             { "mix_lvl0", 0.4f }, { "mix_lvl1", 0.6f }, { "mix_drive", 0.35f },
             { "c_mepitch", 0.25f }, { "meg_att", 0.35f }, { "meg_dec", 0.7f }, { "meg_sus", 0.3f },
@@ -535,14 +535,14 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.2f }, { "aeg_sus", 0.9f }, { "aeg_rel", 0.45f },
             { "v_mono", 1 },
             { "fx1_type", 2 }, { "fx1_mix", 0.2f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D } }, 0.94f },
-        { "Keys - Bright Poly", {
+        { "Keys - Bright Poly", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.35f },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.45f }, { "mix_drive", 0.15f },
             { "lad_cut", 0.58f }, { "lad_res", 0.1f }, { "lad_eg", 0.3f },
             { "feg_att", 0.0f }, { "feg_dec", 0.66f }, { "feg_sus", 0.3f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.74f }, { "aeg_sus", 0.6f }, { "aeg_rel", 0.55f },
             { "fx1_type", 8 }, { "fx1_mix", 0.35f }, { "fx2_type", 2 }, { "fx2_mix", 0.15f }, { "fx2_sync", 1 }, { "fx2_p1", S1_8D } }, 1.15f },
-        { "Keys - Soft Tines", {
+        { "Keys - Soft Tines", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 0 }, { "osc2_wave", 0 }, { "osc2_oct", 4 },
             { "mix_lvl0", 0.8f }, { "mix_lvl1", 0.0f }, { "c_fm", 0.22f }, { "c_fmroute", 0 },
             { "x_medest", 3 }, { "x_meamt", -0.7f }, { "meg_att", 0.0f }, { "meg_dec", 0.6f }, { "meg_sus", 0.0f },
@@ -550,7 +550,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.0f }, { "aeg_dec", 0.84f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.62f }, { "aeg_vel", 0.6f },
             { "fx1_type", 11 }, { "fx1_mix", 0.25f }, { "fx1_p1", 0.2f },
             { "fx2_type", 9 }, { "fx2_mix", 0.3f } }, 1.25f },
-        { "Keys - Driven Wurli", {
+        { "Keys - Driven Wurli", { { "c_mwdest", 4 }, { "c_mwamt", 0.75f },
             { "osc1_wave", 0 }, { "osc1_mix", 0.4f }, { "osc1_pw", 0.3f }, { "osc2_wave", 0 }, { "osc2_oct", 3 },
             { "mix_lvl0", 0.7f }, { "mix_lvl1", 0.2f }, { "mix_drive", 0.6f },
             { "lad_cut", 0.5f }, { "lad_res", 0.1f }, { "lad_eg", 0.3f },
@@ -558,21 +558,21 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.0f }, { "aeg_dec", 0.78f }, { "aeg_sus", 0.35f }, { "aeg_rel", 0.5f }, { "aeg_vel", 0.6f },
             { "x_l4dest", 3 }, { "x_l4amt", 0.35f }, { "lfo4_rate", 0.76f },
             { "fx1_type", 11 }, { "fx1_mix", 0.25f }, { "fx1_p1", 0.3f } }, 1.43f },
-        { "Keys - House Organ", {
+        { "Keys - House Organ", { { "c_mwdest", 1 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 0 }, { "osc1_mix", 1 }, { "osc1_pw", 0.5f }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_pw", 0.5f }, { "osc2_oct", 3 },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.4f }, { "mix_drive", 0.2f },
             { "lad_cut", 0.55f }, { "lad_res", 0.05f }, { "lad_eg", 0.25f },
             { "feg_att", 0.0f }, { "feg_dec", 0.5f }, { "feg_sus", 0.2f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.62f }, { "aeg_sus", 0.35f }, { "aeg_rel", 0.35f },
             { "fx1_type", 7 }, { "fx1_mix", 0.3f }, { "fx2_type", 2 }, { "fx2_mix", 0.2f }, { "fx2_sync", 1 }, { "fx2_p1", S1_8D }, { "fx2_p2", 0.35f } }, 1.32f },
-        { "Brass - Fanfare", {
+        { "Brass - Fanfare", { { "c_mwdest", 2 }, { "c_mwamt", 0.40f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.6f }, { "osc3_wave", 1 }, { "osc3_oct", 3 }, { "osc3_beat", -0.4f },
             { "mix_lvl0", 0.45f }, { "mix_lvl1", 0.45f }, { "mix_lvl2", 0.3f }, { "mix_drive", 0.35f },
             { "lad_cut", 0.4f }, { "lad_res", 0.15f }, { "lad_eg", 0.5f },
             { "feg_att", 0.38f }, { "feg_dec", 0.62f }, { "feg_sus", 0.45f },
             { "aeg_att", 0.3f }, { "aeg_sus", 0.85f }, { "aeg_rel", 0.5f },
             { "fx1_type", 8 }, { "fx1_mix", 0.3f } }, 1.11f },
-        { "Brass - Detuned Horns", {
+        { "Brass - Detuned Horns", { { "c_mwdest", 2 }, { "c_mwamt", 0.40f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.9f },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.5f }, { "c_analog", 0.6f },
             { "lad_cut", 0.4f }, { "lad_res", 0.08f }, { "lad_eg", 0.4f }, { "lad_slope", 2 },
@@ -580,28 +580,28 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.5f }, { "aeg_sus", 0.9f }, { "aeg_rel", 0.6f },
             { "v_unison", 1 }, { "v_ucount", 2 }, { "v_detune", 0.2f }, { "v_spread", 0.8f },
             { "fx1_type", 9 }, { "fx1_mix", 0.35f } }, 0.72f },
-        { "Pluck - Kalimba", {
+        { "Pluck - Kalimba", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc1_oct", 3 }, { "osc2_wave", 0 }, { "osc2_oct", 3 }, { "osc2_freq", 12.0f },
             { "mix_lvl0", 0.8f }, { "mix_lvl1", 0.0f }, { "c_fm", 0.3f }, { "c_fmroute", 0 },
             { "x_medest", 3 }, { "x_meamt", -1.0f }, { "meg_att", 0.0f }, { "meg_dec", 0.45f }, { "meg_sus", 0.0f },
             { "lad_cut", 0.7f }, { "lad_res", 0.0f }, { "lad_eg", 0.0f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.7f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.6f }, { "aeg_vel", 0.6f },
             { "fx1_type", 2 }, { "fx1_mix", 0.2f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.35f } }, 0.75f },
-        { "Pluck - Short Saw", {
+        { "Pluck - Short Saw", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.3f },
             { "mix_lvl0", 0.6f }, { "mix_lvl1", 0.5f }, { "mix_drive", 0.25f },
             { "lad_cut", 0.36f }, { "lad_res", 0.3f }, { "lad_eg", 0.65f },
             { "feg_att", 0.0f }, { "feg_dec", 0.42f }, { "feg_sus", 0.0f }, { "feg_vel", 0.4f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.56f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.45f },
             { "fx1_type", 3 }, { "fx1_mix", 0.25f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.45f } }, 1.67f },
-        { "Pluck - Harp", {
+        { "Pluck - Harp", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc1_angle", 0.3f }, { "osc2_wave", 0 }, { "osc2_oct", 3 },
             { "mix_lvl0", 0.7f }, { "mix_lvl1", 0.25f },
             { "lad_cut", 0.42f }, { "lad_res", 0.15f }, { "lad_eg", 0.45f },
             { "feg_att", 0.0f }, { "feg_dec", 0.6f }, { "feg_sus", 0.0f },
             { "aeg_att", 0.0f }, { "aeg_dec", 0.8f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.75f }, { "aeg_vel", 0.5f },
             { "fx1_type", 9 }, { "fx1_mix", 0.4f }, { "fx2_type", 5 }, { "fx2_mix", 0.25f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D } }, 0.95f },
-        { "Pluck - Dub Techno", {
+        { "Pluck - Dub Techno", { { "c_mwdest", 6 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_beat", 0.2f },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.4f }, { "mix_drive", 0.3f },
             { "lad_cut", 0.33f }, { "lad_res", 0.35f }, { "lad_eg", 0.4f },
@@ -610,7 +610,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "v_chord", 1 }, { "v_ctype", 4 },
             { "fx1_type", 15 }, { "fx1_mix", 0.5f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.55f }, { "fx1_p3", 0.4f }, { "fx1_p5", 0.6f },
             { "fx2_type", 9 }, { "fx2_mix", 0.3f } }, 2.00f },
-        { "Chord - House Organ", {
+        { "Chord - House Organ", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc1_mix", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_oct", 3 },
             { "mix_lvl0", 0.4f }, { "mix_lvl1", 0.3f }, { "mix_drive", 0.2f },
             { "lad_cut", 0.55f }, { "lad_res", 0.05f }, { "lad_eg", 0.2f },
@@ -618,14 +618,14 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.0f }, { "aeg_dec", 0.6f }, { "aeg_sus", 0.3f }, { "aeg_rel", 0.35f },
             { "v_chord", 1 }, { "v_ctype", 4 }, { "v_cvoice", 1 },
             { "fx1_type", 7 }, { "fx1_mix", 0.3f }, { "fx2_type", 2 }, { "fx2_mix", 0.2f }, { "fx2_sync", 1 }, { "fx2_p1", S1_8D } }, 1.82f },
-        { "Chord - Detroit Strings", {
+        { "Chord - Detroit Strings", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.5f },
             { "mix_lvl0", 0.4f }, { "mix_lvl1", 0.4f }, { "c_analog", 0.45f },
             { "lad_cut", 0.5f }, { "lad_res", 0.1f }, { "lad_eg", 0.15f }, { "lad_slope", 1 },
             { "aeg_att", 0.62f }, { "aeg_sus", 0.9f }, { "aeg_rel", 0.75f },
             { "v_chord", 1 }, { "v_ctype", 10 }, { "v_cvoice", 1 },
             { "fx1_type", 9 }, { "fx1_mix", 0.6f }, { "fx2_type", 5 }, { "fx2_mix", 0.25f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D }, { "fx2_p2", 0.5f } }, 1.11f },
-        { "Chord - Garage Stab", {
+        { "Chord - Garage Stab", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.4f },
             { "mix_lvl0", 0.4f }, { "mix_lvl1", 0.4f }, { "mix_drive", 0.25f },
             { "lad_cut", 0.4f }, { "lad_res", 0.2f }, { "lad_eg", 0.45f },
@@ -633,14 +633,14 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.0f }, { "aeg_dec", 0.56f }, { "aeg_sus", 0.0f }, { "aeg_rel", 0.4f },
             { "v_chord", 1 }, { "v_ctype", 11 }, { "v_cvoice", 2 },
             { "fx1_type", 3 }, { "fx1_mix", 0.3f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.45f } }, 2.50f },
-        { "Chord - Power Fifths", {
+        { "Chord - Power Fifths", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 1 }, { "osc2_beat", 0.6f }, { "osc1_oct", 1 }, { "osc2_oct", 1 },
             { "mix_lvl0", 0.45f }, { "mix_lvl1", 0.45f }, { "mix_drive", 0.6f },
             { "lad_cut", 0.45f }, { "lad_res", 0.2f }, { "lad_eg", 0.3f },
             { "aeg_att", 0.0f }, { "aeg_sus", 0.9f }, { "aeg_rel", 0.4f },
             { "v_chord", 1 }, { "v_ctype", 18 },
             { "fx1_type", 8 }, { "fx1_mix", 0.3f } }, 1.26f },
-        { "Chord - Jazz Major 9", {
+        { "Chord - Jazz Major 9", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc2_wave", 1 }, { "osc2_beat", 0.2f },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.25f },
             { "lad_cut", 0.48f }, { "lad_res", 0.05f }, { "lad_eg", 0.2f },
@@ -648,7 +648,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.05f }, { "aeg_dec", 0.75f }, { "aeg_sus", 0.5f }, { "aeg_rel", 0.6f },
             { "v_chord", 1 }, { "v_ctype", 9 }, { "v_cvoice", 2 },
             { "fx1_type", 9 }, { "fx1_mix", 0.4f }, { "fx2_type", 5 }, { "fx2_mix", 0.2f }, { "fx2_sync", 1 }, { "fx2_p1", S1_4D } }, 1.53f },
-        { "Seq - Dub Techno Chords", {
+        { "Seq - Dub Techno Chords", { { "c_mwdest", 6 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 }, { "osc2_beat", 0.25f },
             { "mix_lvl0", 0.45f }, { "mix_lvl1", 0.4f }, { "mix_drive", 0.3f },
             { "lad_cut", 0.32f }, { "lad_res", 0.35f }, { "lad_eg", 0.4f },
@@ -660,7 +660,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "seq_m9", 1 }, { "seq_m10", 1 }, { "seq_m12", 1 }, { "seq_m13", 1 }, { "seq_m14", 1 }, { "seq_m16", 1 },
             { "fx1_type", 15 }, { "fx1_mix", 0.5f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.6f }, { "fx1_p3", 0.4f }, { "fx1_p5", 0.6f },
             { "fx2_type", 9 }, { "fx2_mix", 0.3f } }, 2.22f },
-        { "Seq - Octave Bass", {
+        { "Seq - Octave Bass", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc1_wave", 1 }, { "osc1_reset", 1 }, { "osc2_oct", 1 }, { "osc2_wave", 0 }, { "osc2_mix", 1 },
             { "mix_lvl0", 0.6f }, { "mix_lvl1", 0.45f }, { "mix_drive", 0.35f },
             { "lad_cut", 0.34f }, { "lad_res", 0.3f }, { "lad_eg", 0.45f },
@@ -669,7 +669,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "seq_on", 1 }, { "seq_rate", 3 }, { "seq_gate", 0.5f },
             { "seq_o2", 1 }, { "seq_o4", 1 }, { "seq_o6", 1 }, { "seq_o8", 1 }, { "seq_o10", 1 }, { "seq_o12", 1 }, { "seq_o14", 1 }, { "seq_o16", 1 },
             { "seq_ac1", 1 }, { "seq_ac9", 1 } }, 1.22f },
-        { "Seq - Arp Pluck", {
+        { "Seq - Arp Pluck", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_oct", 3 },
             { "mix_lvl0", 0.55f }, { "mix_lvl1", 0.35f },
             { "lad_cut", 0.38f }, { "lad_res", 0.25f }, { "lad_eg", 0.5f },
@@ -679,7 +679,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "seq_p2", 3 }, { "seq_p3", 7 }, { "seq_p4", 12 }, { "seq_p5", 15 }, { "seq_p6", 12 }, { "seq_p7", 7 }, { "seq_p8", 3 },
             { "fx1_type", 3 }, { "fx1_mix", 0.3f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.5f },
             { "fx2_type", 9 }, { "fx2_mix", 0.3f } }, 1.82f },
-        { "Seq - Rolling 16ths", {
+        { "Seq - Rolling 16ths", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_oct", 1 }, { "osc1_wave", 1 }, { "osc1_reset", 1 },
             { "mix_lvl0", 0.75f }, { "mix_lvl5", 0.35f }, { "sub_oct", 0 }, { "mix_drive", 0.4f },
             { "lad_cut", 0.36f }, { "lad_res", 0.45f }, { "lad_eg", 0.5f }, { "lad_lfo", 0.15f },
@@ -689,7 +689,7 @@ inline const std::vector<Prog>& factoryPrograms()
             { "seq_on", 1 }, { "seq_rate", 3 }, { "seq_gate", 0.55f },
             { "seq_p4", 12 }, { "seq_p8", 7 }, { "seq_p12", 12 }, { "seq_p15", 10 },
             { "seq_ac1", 1 }, { "seq_ac5", 1 }, { "seq_ac9", 1 }, { "seq_ac13", 1 } }, 1.33f },
-        { "FX - Noise Riser", {
+        { "FX - Noise Riser", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "mix_lvl0", 0.0f }, { "mix_lvl4", 0.8f }, { "n_mix", 0.8f },
             { "mix_svf4", 1 }, { "mix_lad4", 0 },
             { "svf_mode", 2 }, { "svf_cut", 0.2f }, { "svf_res", 0.4f }, { "svf_eg", 0.75f },
@@ -697,21 +697,21 @@ inline const std::vector<Prog>& factoryPrograms()
             { "aeg_att", 0.85f }, { "aeg_sus", 1.0f }, { "aeg_rel", 0.6f },
             { "fx1_type", 12 }, { "fx1_mix", 0.4f }, { "fx1_p1", 0.2f },
             { "fx2_type", 5 }, { "fx2_mix", 0.35f }, { "fx2_p2", 0.6f } }, 0.42f },
-        { "FX - Sci-Fi Wobble", {
+        { "FX - Sci-Fi Wobble", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 1 }, { "osc2_wave", 0 }, { "osc2_oct", 3 },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.4f },
             { "lad_cut", 0.4f }, { "lad_res", 0.65f }, { "lad_lfo", 0.55f }, { "lfo2_range", 1 }, { "lfo2_rate", 0.55f }, { "lfo2_wave", 3 },
             { "aeg_att", 0.2f }, { "aeg_sus", 1.0f }, { "aeg_rel", 0.6f },
             { "fx1_type", 10 }, { "fx1_mix", 0.4f },
             { "fx2_type", 3 }, { "fx2_mix", 0.3f }, { "fx2_sync", 1 }, { "fx2_p1", S1_8D }, { "fx2_p2", 0.5f } }, 0.70f },
-        { "FX - Siren", {
+        { "FX - Siren", { { "c_mwdest", 2 }, { "c_mwamt", 0.50f },
             { "osc1_wave", 0 }, { "osc1_mix", 1 }, { "osc1_oct", 3 }, { "mix_lvl0", 0.7f },
             { "c_lfo1", 0.55f }, { "lfo1_range", 0 }, { "lfo1_rate", 0.62f }, { "lfo1_wave", 0 },
             { "lad_cut", 0.7f }, { "lad_res", 0.2f },
             { "aeg_att", 0.1f }, { "aeg_sus", 1.0f }, { "aeg_rel", 0.5f },
             { "v_mono", 1 },
             { "fx1_type", 15 }, { "fx1_mix", 0.4f }, { "fx1_sync", 1 }, { "fx1_p1", S1_8D }, { "fx1_p2", 0.6f } }, 0.40f },
-        { "FX - Space Bells", {
+        { "FX - Space Bells", { { "c_mwdest", 5 }, { "c_mwamt", 1.00f },
             { "osc1_wave", 0 }, { "osc1_oct", 3 }, { "osc2_wave", 0 }, { "osc2_oct", 4 }, { "osc2_freq", 3.5f },
             { "mix_lvl0", 0.5f }, { "mix_lvl1", 0.0f }, { "mix_lvl3", 0.5f },
             { "c_fm", 0.15f }, { "c_fmroute", 0 },

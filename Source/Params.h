@@ -22,7 +22,7 @@ struct PDef
 // ---- Feld-Indizes je Modul --------------------------------------------------
 enum { O_OCT, O_FREQ, O_BEAT, O_WAVE, O_ANGLE, O_PW, O_MIX, O_SYNC, O_TRACK, O_RESET, O_N };
 enum { MX_LVL = 0, MX_SVF = 6, MX_LAD = 12, MX_SUBOCT = 18, MX_SUBWAVE = 19, MX_DRIVE = 20, MX_N = 21 };   // Kanaele: OSC1, OSC2, OSC3, RING, NOISE, SUB
-enum { C_LFO1, C_MEPITCH, C_RINGSRC, C_LFO3ANG, C_LFO3PW, C_FM, C_FMROUTE, C_BEND, C_MODDEPTH, C_ANALOG, C_N };
+enum { C_LFO1, C_MEPITCH, C_RINGSRC, C_LFO3ANG, C_LFO3PW, C_FM, C_FMROUTE, C_BEND, C_MODDEPTH, C_ANALOG, C_MWDEST, C_MWAMT, C_N };
 enum { N_ATT, N_REL, N_SUS, N_PAIR, N_MIX, N_N };
 enum { F_SVF_CUT, F_SVF_RES, F_SVF_MODE, F_SVF_SPACE, F_SVF_SER, F_SVF_KEY, F_SVF_EG, F_SVF_LFO, F_SVF_FM, F_SVF_FMSRC,
        F_LAD_CUT, F_LAD_RES, F_LAD_MODE, F_LAD_SLOPE, F_LAD_KEY, F_LAD_EG, F_LAD_LFO, F_LAD_FM, F_LAD_FMSRC,
@@ -31,6 +31,8 @@ enum { E_DELAY, E_ATT, E_HOLD, E_DEC, E_SUS, E_REL, E_ACURVE, E_DCURVE, E_RCURVE
 enum { L_RATE, L_RANGE, L_WAVE, L_VAR, L_POL, L_SYNC, L_TIMING, L_DELAY, L_FADE, L_RESET, L_PHASE, L_N };
 enum { X_L4DEST, X_L4AMT, X_MEDEST, X_MEAMT, X_N };
 enum { V_POLY, V_MONO, V_UNISON, V_UCOUNT, V_DETUNE, V_GLIDEON, V_GLIDE, V_HOLD, V_CHORD, V_LEARN, V_SILENT, V_SPREAD, V_MULTI, V_CTYPE, V_CINV, V_CVOICE, V_CBASS, V_N };
+// Mod-Wheel-Ziele
+enum { MW_OFF, MW_VIB, MW_CUT, MW_RES, MW_DRIVE, MW_ANGLE, MW_FX1, MW_FX2, MW_FX3 };
 enum { FX_TYPE, FX_MIX, FX_P1, FX_P2, FX_P3, FX_P4, FX_P5, FX_SYNC, FX_N };
 enum { OUT_VOL, OUT_TEMPO, OUT_CLIP, OUT_HQ, OUT_N };
 constexpr int kSeqSteps = 16;
@@ -166,6 +168,8 @@ inline std::vector<PDef> makeDefs()
     F ("c_bend", "Pitch Bend Range", 0, 24, 2, dBend);
     F ("c_moddepth", "Mod Wheel Vibrato", 0, 12, 1, dSemi);
     F ("c_analog", "Analog Drift", 0, 1, 0.3f, dTen);
+    C ("c_mwdest", "Mod Wheel Target", { "Off", "Vibrato", "Cutoff", "Resonance", "Drive", "Wave Angle", "FX 1 Send", "FX 2 Send", "FX 3 Send" }, 0);
+    F ("c_mwamt", "Mod Wheel Amount", 0, 1, 1, dPct);
     // Noise
     F ("n_att", "Noise Attack", 0, 1, 0, dTime);
     F ("n_rel", "Noise Release", 0, 1, 0.5f, dTime);
