@@ -22,6 +22,9 @@ int main (int argc, char** argv)
             for (auto& kv : pr.v)
                 if (chk.apvts.getParameter (kv.first) == nullptr) { std::printf ("UNKNOWN ID %s in %s\n", kv.first, pr.name); ++bad; }
         std::printf ("id check: %d unknown\n", bad);
+        int au = 0; for (auto* pp : chk.getParameters()) if (pp->isAutomatable()) ++au;
+        std::printf ("param count: %d (automatable %d)\n", (int) chk.getParameters().size(), au);
+        for (int i = 0; i < chk.getParameters().size(); ++i) { auto* pp = dynamic_cast<AudioProcessorParameterWithID*> (chk.getParameters()[i]); std::printf ("  #%d %s %s\n", i, pp ? pp->paramID.toRawUTF8() : "", chk.getParameters()[i]->getName (40).toRawUTF8()); }
     }
     for (int prg = 0;; ++prg)
     {

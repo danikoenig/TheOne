@@ -33,8 +33,27 @@ static String fmtValue (const TO::PDef& d, float v)
 AudioProcessorValueTreeState::ParameterLayout TheOneProcessor::createLayout (const std::vector<TO::PDef>& defs)
 {
     AudioProcessorValueTreeState::ParameterLayout layout;
+    // Reihenfolge fuer die DAW: die meistgenutzten Parameter zuerst (Controller-Learn, Ableton Configure,
+    // Automationslisten). Die IDs bleiben gleich, gespeicherte Projekte und Automationen sind nicht betroffen.
+    static const char* const kFirst[] = {
+        "lad_cut", "lad_res", "lad_eg", "lad_key", "svf_cut", "svf_res", "svf_eg", "svf_key", "svf_space", "lad_lfo", "svf_lfo", "f_mix",
+        "osc1_freq", "osc1_beat", "osc2_freq", "osc2_beat", "osc3_freq", "osc3_beat", "c_lfo1", "c_mepitch", "c_moddepth", "c_bend", "v_detune", "v_glide",
+        "lfo1_rate", "lfo2_rate", "lfo3_rate", "lfo4_rate", "x_l4amt",
+        "feg_att", "feg_dec", "feg_sus", "feg_rel",
+        "aeg_att", "aeg_dec", "aeg_sus", "aeg_rel",
+        "meg_att", "meg_dec", "x_meamt",
+        "osc1_angle", "osc2_angle", "osc3_angle", "osc1_pw", "osc2_pw", "osc3_pw", "c_lfo3pw", "c_lfo3ang", "c_fm",
+        "mix_lvl0", "mix_lvl1", "mix_lvl2", "mix_lvl3", "mix_lvl4", "mix_lvl5", "mix_drive", "c_analog",
+        "fx1_mix", "fx2_mix", "fx3_mix", "out_vol", "out_clip", "v_spread", "v_unison" };
+    std::vector<const TO::PDef*> order;
+    for (auto* id : kFirst)
+        for (const auto& d : defs) if (String (d.id) == id) { order.push_back (&d); break; }
     for (const auto& d : defs)
+        if (std::find (order.begin(), order.end(), &d) == order.end()) order.push_back (&d);
+    jassert (order.size() == defs.size());
+    for (const auto* dp : order)
     {
+        const auto& d = *dp;
         const ParameterID pid (d.id, 1);
         if (d.kind == TO::kBool)
             layout.add (std::make_unique<AudioParameterBool> (pid, d.name, d.def > 0.5f));
