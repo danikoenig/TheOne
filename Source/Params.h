@@ -32,7 +32,7 @@ enum { L_RATE, L_RANGE, L_WAVE, L_VAR, L_POL, L_SYNC, L_TIMING, L_DELAY, L_FADE,
 enum { X_L4DEST, X_L4AMT, X_MEDEST, X_MEAMT, X_N };
 enum { V_POLY, V_MONO, V_UNISON, V_UCOUNT, V_DETUNE, V_GLIDEON, V_GLIDE, V_HOLD, V_CHORD, V_LEARN, V_SILENT, V_SPREAD, V_MULTI, V_CTYPE, V_CINV, V_CVOICE, V_CBASS, V_N };
 // Mod-Wheel-Ziele
-enum { MW_OFF, MW_VIB, MW_CUT, MW_RES, MW_DRIVE, MW_ANGLE, MW_FX1, MW_FX2, MW_FX3 };
+enum { MW_OFF, MW_VIB, MW_CUT, MW_RES, MW_DRIVE, MW_ANGLE };
 enum { FX_TYPE, FX_MIX, FX_P1, FX_P2, FX_P3, FX_P4, FX_P5, FX_SYNC, FX_N };
 enum { OUT_VOL, OUT_TEMPO, OUT_CLIP, OUT_HQ, OUT_N };
 constexpr int kSeqSteps = 16;
@@ -168,7 +168,7 @@ inline std::vector<PDef> makeDefs()
     F ("c_bend", "Pitch Bend Range", 0, 24, 2, dBend);
     F ("c_moddepth", "Mod Wheel Vibrato", 0, 12, 1, dSemi);
     F ("c_analog", "Analog Drift", 0, 1, 0.3f, dTen);
-    C ("c_mwdest", "Mod Wheel Target", { "Off", "Vibrato", "Cutoff", "Resonance", "Drive", "Wave Angle", "FX 1 Send", "FX 2 Send", "FX 3 Send" }, 0);
+    C ("c_mwdest", "Mod Wheel Target", { "Off", "Vibrato", "Cutoff", "Resonance", "Drive", "Wave Angle" }, 0);
     F ("c_mwamt", "Mod Wheel Amount", 0, 1, 1, dPct);
     // Noise
     F ("n_att", "Noise Attack", 0, 1, 0, dTime);

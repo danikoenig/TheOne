@@ -498,11 +498,10 @@ public:
             const int cur = (int) std::lround (dest->convertFrom0to1 (dest->getValue()));
             PopupMenu m;
             m.addSectionHeader ("MOD WHEEL TARGET");
-            const char* names[] = { "Off (no target)", "Vibrato (Pitch)", "Filter Cutoff", "Filter Resonance", "Mixer Drive", "Wave Angle", "FX 1 Send", "FX 2 Send", "FX 3 Send" };
-            for (int i = 0; i < 9; ++i)
+            const char* names[] = { "Off (no target)", "Vibrato (Pitch)", "Filter Cutoff", "Filter Resonance", "Mixer Drive", "Wave Angle" };
+            for (int i = 0; i < 6; ++i)
             {
-                if (i == 1 || i == 6) m.addSeparator();
-                if (i == 6) { m.addSectionHeader ("SEND INTO EFFECT (DUB THROW)"); }
+                if (i == 1) m.addSeparator();
                 m.addItem (1 + i, names[i], true, i == cur);
             }
             m.addSeparator();
@@ -512,7 +511,7 @@ public:
             m.addSubMenu ("Amount", a);
             m.showMenuAsync (PopupMenu::Options().withTargetComponent (&modWheel), [dest, amt] (int r)
             {
-                if (r >= 1 && r <= 9) { dest->beginChangeGesture(); dest->setValueNotifyingHost (dest->convertTo0to1 ((float) (r - 1))); dest->endChangeGesture(); }
+                if (r >= 1 && r <= 6) { dest->beginChangeGesture(); dest->setValueNotifyingHost (dest->convertTo0to1 ((float) (r - 1))); dest->endChangeGesture(); }
                 if (r >= 101 && r <= 104) { amt->beginChangeGesture(); amt->setValueNotifyingHost ((float) (r - 100) * 0.25f); amt->endChangeGesture(); }
             });
         };
@@ -934,8 +933,8 @@ public:
     void timerCallback() override
     {
         {   // Beschriftung des Mod-Wheels zeigt das Ziel
-            static const char* shortN[] = { "MOD", "VIB", "CUTOFF", "RESO", "DRIVE", "ANGLE", "FX 1", "FX 2", "FX 3" };
-            const int d = jlimit (0, 8, (int) std::lround (proc.apvts.getRawParameterValue ("c_mwdest")->load()));
+            static const char* shortN[] = { "MOD", "VIB", "CUTOFF", "RESO", "DRIVE", "ANGLE" };
+            const int d = jlimit (0, 5, (int) std::lround (proc.apvts.getRawParameterValue ("c_mwdest")->load()));
             modWheel.setLabel (shortN[d]);
         }
         lcd.repaint();

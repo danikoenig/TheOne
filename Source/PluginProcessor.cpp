@@ -542,12 +542,7 @@ void TheOneProcessor::processBlock (AudioBuffer<float>& buffer, MidiBuffer& midi
     }
     { uint64_t lo, hi; synth.soundingNotes (lo, hi); genLo.store (lo); genHi.store (hi); }
 
-    {   // Mod-Wheel als FX-Send ("Dub Throw"): Rad schickt das Signal in den gewaehlten Slot
-        const int mwd = (int) std::lround (P[(size_t) TO::COM0 + TO::C_MWDEST]);
-        const int sendSlot = mwd >= TO::MW_FX1 ? mwd - TO::MW_FX1 : -1;
-        const float mw = std::max (midiMod, uiMod.load()) * P[(size_t) TO::COM0 + TO::C_MWAMT];
-        fx.process (L, R, numSamples, P.data(), bpm, sendSlot, mw);
-    }
+    fx.process (L, R, numSamples, P.data(), bpm);
 
     // KNACK-Clipper (4x Oversampling): CLIP treibt bis +24 dB in die Knack-Kurve, bei 0 unveraendert.
     // Bezugspegel = Ausgang bei VOLUME 8, damit der Clip-Einsatz nicht vom Volume abhaengt.

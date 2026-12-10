@@ -27,7 +27,6 @@ void FxSlot::prepare (double sampleRate)
     dl[0].init (maxD); dl[1].init (maxD);
     for (auto& r : apLine) for (auto& l : r) l.init (2048);
     dub.prepare (sampleRate);
-    dryL.assign (8192, 0.0f); dryR.assign (8192, 0.0f);
     lastType = -1;
 }
 
@@ -44,29 +43,6 @@ void FxSlot::clearState()
     }
     for (auto& s : sTime) s.snap();
     sMix.snap(); sFb.snap(); sTone.snap(); sP4.snap(); sP5.snap(); sRate.snap();
-    sSend.snap(); sDry.snap();
-}
-
-void FxSlot::processSend (float* L, float* R, int n, const float* p, double bpm, float gain)
-{
-    // Send-Betrieb ("Dub Throw"): ohne Rad identisch zum normalen Betrieb.
-    // Das Mod-Wheel schickt bis +9.5 dB mehr Signal in den Effekt, trocken bleibt unveraendert,
-    // MIX bestimmt, wie laut die Echos zurueckkommen; sie klingen nach, wenn das Rad wieder unten ist.
-    const int type = std::clamp ((int) std::lround (p[FX_TYPE]), 0, FX_NUM - 1);
-    if (type == FX_OFF) { process (L, R, n, p, bpm); return; }
-    if ((int) dryL.size() < n) { dryL.resize ((size_t) n); dryR.resize ((size_t) n); }
-    std::copy (L, L + n, dryL.data()); std::copy (R, R + n, dryR.data());
-    for (int i = 0; i < n; ++i) { const float g = 1.0f + 2.0f * sSend.step (gain, 0.004f); L[i] *= g; R[i] *= g; }
-    float pc[FX_N];
-    std::copy (p, p + FX_N, pc);
-    pc[FX_MIX] = 1.0f;
-    process (L, R, n, pc, bpm);
-    for (int i = 0; i < n; ++i)
-    {
-        const float m = sDry.step (p[FX_MIX], 0.002f);
-        L[i] = (1.0f - m) * dryL[(size_t) i] + m * L[i];
-        R[i] = (1.0f - m) * dryR[(size_t) i] + m * R[i];
-    }
 }
 
 void FxSlot::process (float* L, float* R, int n, const float* p, double bpm)

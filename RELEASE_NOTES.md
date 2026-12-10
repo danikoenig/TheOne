@@ -1,5 +1,13 @@
 Free polyphonic synth plug-in for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
 
+### New in v3.2.0
+- **Mod wheel target**: right-click the MOD wheel to choose Off, Vibrato, Filter Cutoff, Filter Resonance, Mixer Drive or Wave Angle, plus Amount (25 to 100 %). The label under the wheel shows the target
+- Init: the mod wheel has no target, so touch strips and sensitive controllers no longer add vibrato by accident. Pitch bend works as before
+- Factory presets have fitting targets: pads, basses, plucks, chords and sequences open the filter, leads and organs get vibrato, brass swells
+- Parameter order for hosts and controllers: the most-used parameters (filters, pitch, LFO rates, envelopes, mixer) come first, so controller learn (e.g. Roto-Control in Bitwig) and the first automation pages find them. Saved projects and automation are not affected
+- Note: in older projects the mod wheel is now Off; choose Vibrato with a right-click if you want it back
+- Manuals updated
+
 ### New in v3.1.0
 - Zoom view: the value of the control you touch now shows in the zoom bar at the top (name and value, stays after you let go) and in a small bubble next to the knob while you turn it. The normal view is unchanged, the display shows the value there
 

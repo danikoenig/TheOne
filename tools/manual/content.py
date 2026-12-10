@@ -87,6 +87,7 @@ CONTENT = {
     ("MULTI TRIGGER", "Restarts the envelopes on every new key, also when you play legato."),
     ("ANALOG", "Analog character: each voice gets its own small offsets in tuning, filter and level, plus a slow pitch drift. 0 = clean digital, default 0.3."),
     ("BEND, MOD WHEEL", "Pitch bend range 0 to 24 semitones, mod wheel vibrato 0 to 12."),
+    ("MOD WHEEL TARGET", "Right-click the MOD wheel to choose what it controls: Off, Vibrato, Filter Cutoff, Filter Resonance, Mixer Drive or Wave Angle, plus Amount 25 to 100 %. The label under the wheel shows the target. Init has no target, so a touchy controller does nothing by accident; factory presets come with a fitting target."),
   ]),
   ("#ff4d5e", "EFFECTS (3 slots)", [
     ("Types", "Delay, Stereo Delay, Ping Pong, BBD Delay, Tape Delay, Echo, Chorus, Dual Chorus, Ensemble, Flanger, Phaser 6, Phaser 12, Bit Crusher, Resonator, Dub Delay."),
@@ -212,6 +213,7 @@ CONTENT = {
     ("MULTI TRIGGER", "Startet die Hüllkurven bei jeder neuen Taste neu, auch bei legato."),
     ("ANALOG", "Analog-Charakter: Jede Stimme bekommt eigene kleine Abweichungen bei Stimmung, Filter und Pegel, dazu eine langsame Tonhöhen-Drift. 0 = sauber digital, Standard 0.3."),
     ("BEND, MOD WHEEL", "Pitch-Bend-Bereich 0 bis 24 Halbtöne, Modrad-Vibrato 0 bis 12."),
+    ("MOD-WHEEL-ZIEL", "Rechtsklick aufs MOD-Rad wählt, was es steuert: Off, Vibrato, Filter Cutoff, Filter Resonance, Mixer Drive oder Wave Angle, dazu Amount 25 bis 100 %. Unter dem Rad steht das Ziel. Init hat kein Ziel, ein empfindlicher Controller löst also nichts ungewollt aus; die Werks-Presets haben ein passendes Ziel."),
   ]),
   ("#ff4d5e", "EFFEKTE (3 Slots)", [
     ("Typen", "Delay, Stereo Delay, Ping Pong, BBD Delay, Tape Delay, Echo, Chorus, Dual Chorus, Ensemble, Flanger, Phaser 6, Phaser 12, Bit Crusher, Resonator, Dub Delay."),

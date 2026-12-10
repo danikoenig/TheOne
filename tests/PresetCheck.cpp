@@ -46,7 +46,6 @@ int main (int argc, char** argv)
         for (int i = 0; i < q.getNumPrograms(); ++i) if (q.getProgramName (i) == "Pluck - Dub Echo") dub = i;
         std::printf ("Init default target: %.0f\n", q.apvts.getRawParameterValue ("c_mwdest")->load());
         for (int d = 0; d <= 5; ++d) run (init, d, true, nullptr);
-        run (dub, 0, false, "mw_dub_off.wav"); run (dub, -1, false, "mw_dub_nowheel.wav"); run (dub, -1, true, "mw_dub_throw.wav");
         return 0;
     }
     const File wavDir = argc > 1 ? File (String (argv[1])) : File();

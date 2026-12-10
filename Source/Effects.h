@@ -34,13 +34,8 @@ public:
     void prepare (double sampleRate);
     // p: fxP-Basis dieses Slots im Parameter-Array
     void process (float* L, float* R, int n, const float* p, double bpm);
-    // Send-Betrieb (Mod-Wheel "throw"): Eingang = Signal * gain, Ausgang = trocken + MIX * Effekt.
-    // Echos klingen weiter, wenn das Rad wieder unten ist.
-    void processSend (float* L, float* R, int n, const float* p, double bpm, float gain);
 
 private:
-    std::vector<float> dryL, dryR;
-    Smooth sSend, sDry;
     void clearState();
     double sr = 44100.0;
     int lastType = -1;
@@ -65,13 +60,9 @@ class FxChain
 {
 public:
     void prepare (double sampleRate) { for (auto& s : slots) s.prepare (sampleRate); }
-    void process (float* L, float* R, int n, const float* params, double bpm, int sendSlot = -1, float sendGain = 0.0f)
+    void process (float* L, float* R, int n, const float* params, double bpm)
     {
-        for (int i = 0; i < 3; ++i)
-        {
-            if (i == sendSlot) slots[i].processSend (L, R, n, params + fxP (i, 0), bpm, sendGain);
-            else slots[i].process (L, R, n, params + fxP (i, 0), bpm);
-        }
+        for (int i = 0; i < 3; ++i) slots[i].process (L, R, n, params + fxP (i, 0), bpm);
     }
 private:
     FxSlot slots[3];
