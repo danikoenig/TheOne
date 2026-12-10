@@ -1,5 +1,12 @@
 Free polyphonic synth plug-in for macOS (Apple Silicon), VST3, Audio Unit and CLAP. By Dani Koenig.
 
+### New in v3.2.1
+- Factory presets: no more LFO on pitch (only "FX - Siren" keeps it), so pads, leads and brass no longer wobble
+- "Pluck - Kalimba": the second oscillator is tuned an octave up again (was a fifth)
+- Output: DC blocker (5 Hz) removes the DC offset of pulse-wave sounds, more headroom, no clipping on "Pad - Dark Drift"
+- The knob "WHEEL VIB" is now called "VIB DEPTH" (mod wheel vibrato depth, works when the wheel target is Vibrato)
+- Manuals updated
+
 ### New in v3.2.0
 - **Mod wheel target**: right-click the MOD wheel to choose Off, Vibrato, Filter Cutoff, Filter Resonance, Mixer Drive or Wave Angle, plus Amount (25 to 100 %). The label under the wheel shows the target
 - Init: the mod wheel has no target, so touch strips and sensitive controllers no longer add vibrato by accident. Pitch bend works as before
